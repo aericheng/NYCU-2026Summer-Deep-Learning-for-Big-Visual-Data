@@ -1,0 +1,21 @@
+=== 01_mnist.ipynb 訓練執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti / torch 2.12.0.dev20260408+cu128 / conda env vm-gpu
+擷取時間：2026-07-24 14:19 (自 JupyterLab 執行後的 notebook 存檔抽出)
+
+--- cell 118 | exec_count 45 ---
+[code] epochs = 5 |  | for epoch in range(epochs): |     print('Epoch: {}'.format(epoch)) |     train() |     validate()
+Epoch: 0
+Train - Loss: 378.4105 Accuracy: 0.9389
+Valid - Loss: 30.5839 Accuracy: 0.9700
+Epoch: 1
+Train - Loss: 159.6816 Accuracy: 0.9736
+Valid - Loss: 27.4145 Accuracy: 0.9736
+Epoch: 2
+Train - Loss: 105.2824 Accuracy: 0.9823
+Valid - Loss: 21.7156 Accuracy: 0.9797
+Epoch: 3
+Train - Loss: 79.8471 Accuracy: 0.9862
+Valid - Loss: 25.5002 Accuracy: 0.9752
+Epoch: 4
+Train - Loss: 67.1505 Accuracy: 0.9890
+Valid - Loss: 25.5544 Accuracy: 0.9785
