@@ -1,0 +1,125 @@
+=== 03_asl_cnn.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：21/22
+
+--- cell 5 (exec 1) | import torch.nn as nn
+[result] True
+
+--- cell 11 (exec 3) | sample_df = train_df.head().copy()  # Grab the top 5 rows
+[result] array([[107, 118, 127, ..., 204, 203, 202],
+       [155, 157, 156, ..., 103, 135, 149],
+       [187, 188, 188, ..., 195, 194, 195],
+       [211, 211, 212, ..., 222, 229, 163],
+       [164, 167, 170, ..., 163, 164, 179]], shape=(5, 784))
+
+--- cell 12 (exec 4) | sample_x.shape
+[result] (5, 784)
+
+--- cell 14 (exec 5) | IMG_HEIGHT = 28
+[result] (5, 1, 28, 28)
+
+--- cell 32 (exec 10) | batch = next(iter(train_loader))
+[result] [tensor([[[[0.6784, 0.6824, 0.6863,  ..., 0.7961, 0.7882, 0.7922],
+           [0.6824, 0.6863, 0.6941,  ..., 0.7922, 0.7882, 0.7961],
+           [0.6824, 0.6902, 0.6941,  ..., 0.7922, 0.8000, 0.8039],
+           ...,
+           [0.7255, 0.7333, 0.7412,  ..., 0.8549, 0.8549, 0.8549],
+           [0.7255, 0.7294, 0.7412,  ..., 0.8549, 0.8549, 0.8549],
+           [0.7294, 0.7333, 0.7451,  ..., 0.8588, 0.8588, 0.8588]]],
+ 
+ 
+         [[[0.7176, 0.7176, 0.7176,  ..., 0.6902, 0.6863, 0.6863],
+           [0.7294, 0.7294, 0.7255,  ..., 0.6941, 0.6941, 0.6863],
+           [0.7412, 0.7373, 0.7412,  ..., 0.6980, 0.6980, 0.6980],
+           ...,
+           [0.8235, 0.8392, 0.7882,  ..., 0.8039, 0.8039, 0.8000],
+           [0.8353, 0.8314, 0.7686,  ..., 0.8000, 0.8000, 0.7922],
+           [0.8392, 0.815 …(截斷)
+
+--- cell 34 (exec 11) | batch[0].shape
+[result] torch.Size([32, 1, 28, 28])
+
+--- cell 35 (exec 12) | batch[1].shape
+[result] torch.Size([32])
+
+--- cell 53 (exec 14) | # Windows 沒有 triton，torch.compile 無法使用；不編譯直接使用模型（重複執行安全）
+[result] Sequential(
+  (0): Conv2d(1, 25, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (1): BatchNorm2d(25, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+  (2): ReLU()
+  (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (4): Conv2d(25, 50, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (5): BatchNorm2d(50, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+  (6): ReLU()
+  (7): Dropout(p=0.2, inplace=False)
+  (8): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+  (9): Conv2d(50, 75, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+  (10): BatchNorm2d(75, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+  (11): ReLU()
+  (12): MaxPool2d(kernel_size=2 …(截斷)
+
+--- cell 67 (exec 21) | epochs = 20
+Epoch: 0
+Train - Loss: 249.4755 Accuracy: 0.9166
+Valid - Loss: 20.1489 Accuracy: 0.9678
+Epoch: 1
+Train - Loss: 17.0131 Accuracy: 0.9948
+Valid - Loss: 13.7883 Accuracy: 0.9819
+Epoch: 2
+Train - Loss: 16.1539 Accuracy: 0.9948
+Valid - Loss: 10.7407 Accuracy: 0.9868
+Epoch: 3
+Train - Loss: 13.9753 Accuracy: 0.9956
+Valid - Loss: 26.5245 Accuracy: 0.9604
+Epoch: 4
+Train - Loss: 3.2209 Accuracy: 0.9989
+Valid - Loss: 10.6670 Accuracy: 0.9824
+Epoch: 5
+Train - Loss: 11.1436 Accuracy: 0.9961
+Valid - Loss: 24.1051 Accuracy: 0.9612
+Epoch: 6
+Train - Loss: 7.7776 Accuracy: 0.9977
+Valid - Loss: 12.7372 Accuracy: 0.9795
+Epoch: 7
+Train - Loss: 4.2011 Accuracy: 0.9987
+Valid - Loss: 23.7937 Accuracy: 0.9714
+Epoch: 8
+Train - Loss: 9.4816 Accuracy: 0.9969
+Valid - Loss: 14.0492 Accuracy: 0.9732
+Epoch: 9
+Train - Loss: 3.8168 Accuracy: 0.9987
+Valid - Loss: 18.8149 Accuracy: 0.9636
+Epoch: 10
+Train - Loss: 3.8451 Accuracy: 0.9988
+Valid - Loss: 18.4810 Accuracy: 0.9704
+Epoch: 11
+Train - Loss: 3.0297 Accuracy: 0.9990
+Valid - Loss: 26.7036 Accuracy: 0.9664
+Epoch: 12
+Train - Loss: 5.6931 Accuracy: 0.9980
+Valid - Loss: 10.4938 Accuracy: 0.9827
+Epoch: 13
+Train - Loss: 1.7014 Accuracy: 0.9993
+Valid - Loss: 72.2882 Accuracy: 0.9366
+Epoch: 14
+Train - Loss: 7.5810 Accuracy: 0.9972
+Valid - Loss: 9.9147 Accuracy: 0.9840
+Epoch: 15
+Train - Loss: 0.7546 Accuracy: 0.9998
+Valid - Loss: 9.6831 Accuracy: 0.9862
+Epoch: 16
+Train - Loss: 0.0374 Accuracy: 1.0000
+Valid - Loss: 9.6541 Accuracy: 0.9861
+Epoch: 17
+Train - Loss: 5.6421 Accuracy: 0.9979
+Valid - Loss: 48.4931 Accuracy: 0.9611
+Epoch: 18
+Train - Loss: 3.0753 Accuracy: 0.9989
+Valid - Loss: 27.6892 Accuracy: 0.9777
+Epoch: 19
+Train - Loss: 1.2244 Accuracy: 0.9995
+Valid - Loss: 35.1665 Accuracy: 0.9709

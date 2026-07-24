@@ -1,0 +1,181 @@
+=== 01_mnist.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：49/50
+
+--- cell 8 (exec 2) | device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+[result] True
+
+--- cell 23 (exec 4) | train_set
+[result] Dataset MNIST
+    Number of datapoints: 60000
+    Root location: ./data/
+    Split: Train
+
+--- cell 24 (exec 5) | valid_set
+[result] Dataset MNIST
+    Number of datapoints: 10000
+    Root location: ./data/
+    Split: Test
+
+--- cell 29 (exec 7) | x_0
+[result] <PIL.Image.Image image mode=L size=28x28>
+
+--- cell 30 (exec 8) | type(x_0)
+[result] PIL.Image.Image
+
+--- cell 32 (exec 9) | y_0
+[result] 5
+
+--- cell 33 (exec 10) | type(y_0)
+[result] int
+
+--- cell 36 (exec 11) | trans = transforms.Compose([transforms.ToTensor()])
+C:\ProgramData\miniconda3\envs\vm-gpu\Lib\site-packages\torchvision\transforms\v2\_deprecated.py:42: UserWarning: The transform `ToTensor()` is deprecated and will be removed in a future release. Instead, please use `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`.Output is equivalent up to float precision.
+  warnings.warn(
+
+--- cell 38 (exec 12) | x_0_tensor.dtype
+[result] torch.float32
+
+--- cell 40 (exec 13) | x_0_tensor.min()
+[result] tensor(0.)
+
+--- cell 41 (exec 14) | x_0_tensor.max()
+[result] tensor(1.)
+
+--- cell 43 (exec 15) | x_0_tensor.size()
+[result] torch.Size([1, 28, 28])
+
+--- cell 45 (exec 16) | x_0_tensor
+[result] tensor([[[0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000],
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000],
+         [0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000, 0.0000,
+          0.0000, 0.0000, 0.0000, 0.0000],
+      …(截斷)
+
+--- cell 47 (exec 17) | x_0_tensor.device
+[result] device(type='cpu')
+
+--- cell 49 (exec 18) | x_0_gpu = x_0_tensor.cuda()
+[result] device(type='cuda', index=0)
+
+--- cell 51 (exec 19) | x_0_tensor.to(device).device
+[result] device(type='cuda', index=0)
+
+--- cell 53 (exec 20) | image = F.to_pil_image(x_0_tensor)
+[result] <matplotlib.image.AxesImage at 0x1b18a2ae2d0>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 66 (exec 24) | layers = []
+[result] []
+
+--- cell 69 (exec 25) | test_matrix = torch.tensor(
+[result] tensor([[1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]])
+
+--- cell 70 (exec 26) | nn.Flatten()(test_matrix)
+[result] tensor([[1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]])
+
+--- cell 72 (exec 27) | batch_test_matrix = test_matrix[None, :]
+[result] tensor([[[1, 2, 3],
+         [4, 5, 6],
+         [7, 8, 9]]])
+
+--- cell 73 (exec 28) | nn.Flatten()(batch_test_matrix)
+[result] tensor([[1, 2, 3, 4, 5, 6, 7, 8, 9]])
+
+--- cell 75 (exec 29) | nn.Flatten()(test_matrix[:, None])
+[result] tensor([[1, 2, 3],
+        [4, 5, 6],
+        [7, 8, 9]])
+
+--- cell 77 (exec 30) | layers = [
+[result] [Flatten(start_dim=1, end_dim=-1)]
+
+--- cell 82 (exec 32) | layers = [
+[result] [Flatten(start_dim=1, end_dim=-1),
+ Linear(in_features=784, out_features=512, bias=True),
+ ReLU()]
+
+--- cell 85 (exec 33) | layers = [
+[result] [Flatten(start_dim=1, end_dim=-1),
+ Linear(in_features=784, out_features=512, bias=True),
+ ReLU(),
+ Linear(in_features=512, out_features=512, bias=True),
+ ReLU()]
+
+--- cell 88 (exec 34) | n_classes = 10
+[result] [Flatten(start_dim=1, end_dim=-1),
+ Linear(in_features=784, out_features=512, bias=True),
+ ReLU(),
+ Linear(in_features=512, out_features=512, bias=True),
+ ReLU(),
+ Linear(in_features=512, out_features=10, bias=True)]
+
+--- cell 91 (exec 35) | model = nn.Sequential(*layers)
+[result] Sequential(
+  (0): Flatten(start_dim=1, end_dim=-1)
+  (1): Linear(in_features=784, out_features=512, bias=True)
+  (2): ReLU()
+  (3): Linear(in_features=512, out_features=512, bias=True)
+  (4): ReLU()
+  (5): Linear(in_features=512, out_features=10, bias=True)
+)
+
+--- cell 93 (exec 36) | model.to(device)
+[result] Sequential(
+  (0): Flatten(start_dim=1, end_dim=-1)
+  (1): Linear(in_features=784, out_features=512, bias=True)
+  (2): ReLU()
+  (3): Linear(in_features=512, out_features=512, bias=True)
+  (4): ReLU()
+  (5): Linear(in_features=512, out_features=10, bias=True)
+)
+
+--- cell 95 (exec 37) | next(model.parameters()).device
+[result] device(type='cuda', index=0)
+
+--- cell 118 (exec 45) | epochs = 5
+Epoch: 0
+Train - Loss: 378.4105 Accuracy: 0.9389
+Valid - Loss: 30.5839 Accuracy: 0.9700
+Epoch: 1
+Train - Loss: 159.6816 Accuracy: 0.9736
+Valid - Loss: 27.4145 Accuracy: 0.9736
+Epoch: 2
+Train - Loss: 105.2824 Accuracy: 0.9823
+Valid - Loss: 21.7156 Accuracy: 0.9797
+Epoch: 3
+Train - Loss: 79.8471 Accuracy: 0.9862
+Valid - Loss: 25.5002 Accuracy: 0.9752
+Epoch: 4
+Train - Loss: 67.1505 Accuracy: 0.9890
+Valid - Loss: 25.5544 Accuracy: 0.9785
+
+--- cell 120 (exec 46) | prediction = model(x_0_gpu)
+[result] tensor([[-17.1350,  -4.0198, -14.3097,  10.6856, -26.9593,  12.3845, -20.0806,
+         -19.0711, -10.9180,  -5.8137]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+
+--- cell 122 (exec 47) | prediction.argmax(dim=1, keepdim=True)
+[result] tensor([[5]], device='cuda:0')
+
+--- cell 124 (exec 48) | y_0
+[result] 5
+
+--- cell 130 (exec 49) | import IPython
+[result] {'status': 'ok', 'restart': True}

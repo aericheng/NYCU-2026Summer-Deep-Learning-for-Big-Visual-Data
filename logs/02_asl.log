@@ -1,0 +1,162 @@
+=== 02_asl.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：30/31
+
+--- cell 5 (exec 1) | import torch.nn as nn
+[result] True
+
+--- cell 19 (exec 3) | train_df.head()
+[result]    label  pixel1  pixel2  pixel3  pixel4  pixel5  pixel6  pixel7  pixel8  \
+0      3     107     118     127     134     139     143     146     150   
+1      6     155     157     156     156     156     157     156     158   
+2      2     187     188     188     187     187     186     187     188   
+3      2     211     211     212     212     211     210     211     210   
+4     12     164     167     170     172     176     179     180     184   
+
+   pixel9  ...  pixel775  pixel776  pixel777  pixel778  pixel779  pixel780  \
+0     153  ...       207       207       207       207       206       206   
+1     158  ...        69       149       128        87        94       163   
+2     187  ...       202       201       200       199       198       199   
+3     210  ...       235        …(截斷)
+
+--- cell 22 (exec 4) | y_train = train_df.pop('label')
+[result] 0         3
+1         6
+2         2
+3         2
+4        12
+         ..
+27450    12
+27451    22
+27452    17
+27453    16
+27454    22
+Name: label, Length: 27455, dtype: int64
+
+--- cell 25 (exec 5) | x_train = train_df.values
+[result] array([[107, 118, 127, ..., 204, 203, 202],
+       [155, 157, 156, ..., 103, 135, 149],
+       [187, 188, 188, ..., 195, 194, 195],
+       ...,
+       [174, 174, 174, ..., 202, 200, 200],
+       [177, 181, 184, ...,  64,  87,  93],
+       [179, 180, 180, ..., 205, 209, 215]], shape=(27455, 784))
+
+--- cell 28 (exec 6) | x_train.shape
+[result] (27455, 784)
+
+--- cell 30 (exec 7) | y_train.shape
+[result] (27455,)
+
+--- cell 32 (exec 8) | x_valid.shape
+[result] (7172, 784)
+
+--- cell 34 (exec 9) | y_valid.shape
+[result] (7172,)
+
+--- cell 37 (exec 10) | import matplotlib.pyplot as plt
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 40 (exec 11) | x_train.min()
+[result] np.int64(0)
+
+--- cell 41 (exec 12) | x_train.max()
+[result] np.int64(255)
+
+--- cell 51 (exec 17) | train_loader
+[result] <torch.utils.data.dataloader.DataLoader at 0x2693b357750>
+
+--- cell 53 (exec 18) | batch = next(iter(train_loader))
+[result] [tensor([[0.8275, 0.8431, 0.8510,  ..., 0.4706, 0.3922, 0.3137],
+         [0.7020, 0.7255, 0.7529,  ..., 0.7922, 0.9020, 0.9020],
+         [0.6275, 0.6275, 0.6392,  ..., 0.2863, 0.1961, 0.1098],
+         ...,
+         [0.6275, 0.6314, 0.6314,  ..., 0.6902, 0.6863, 0.6784],
+         [0.6824, 0.6980, 0.7020,  ..., 0.8431, 0.8471, 0.8431],
+         [0.7216, 0.7216, 0.7255,  ..., 0.8275, 0.8196, 0.8157]],
+        device='cuda:0'),
+ tensor([ 5, 19,  6, 14,  3, 22, 10, 22,  2, 18, 10,  3, 10,  3, 16,  5, 21, 10,
+          3,  7, 10, 14, 21, 19, 13, 17,  1, 17, 17,  8,  8,  2],
+        device='cuda:0')]
+
+--- cell 55 (exec 19) | batch[0].shape
+[result] torch.Size([32, 784])
+
+--- cell 56 (exec 20) | batch[1].shape
+[result] torch.Size([32])
+
+--- cell 67 (exec 24) | # Windows 沒有 triton，torch.compile 無法使用；不編譯直接使用模型（重複執行安全）
+[result] Sequential(
+  (0): Flatten(start_dim=1, end_dim=-1)
+  (1): Linear(in_features=784, out_features=512, bias=True)
+  (2): ReLU()
+  (3): Linear(in_features=512, out_features=512, bias=True)
+  (4): ReLU()
+  (5): Linear(in_features=512, out_features=24, bias=True)
+)
+
+--- cell 88 (exec 30) | epochs = 20
+Epoch: 0
+Train - Loss: 1606.5183 Accuracy: 0.3875
+Valid - Loss: 313.6466 Accuracy: 0.5243
+Epoch: 1
+Train - Loss: 737.4579 Accuracy: 0.7082
+Valid - Loss: 245.6816 Accuracy: 0.6379
+Epoch: 2
+Train - Loss: 405.1828 Accuracy: 0.8431
+Valid - Loss: 247.1891 Accuracy: 0.6425
+Epoch: 3
+Train - Loss: 220.0152 Accuracy: 0.9205
+Valid - Loss: 190.6509 Accuracy: 0.7299
+Epoch: 4
+Train - Loss: 127.4193 Accuracy: 0.9559
+Valid - Loss: 208.8811 Accuracy: 0.7474
+Epoch: 5
+Train - Loss: 75.5058 Accuracy: 0.9763
+Valid - Loss: 211.9829 Accuracy: 0.7722
+Epoch: 6
+Train - Loss: 79.8956 Accuracy: 0.9708
+Valid - Loss: 255.5114 Accuracy: 0.7408
+Epoch: 7
+Train - Loss: 60.8648 Accuracy: 0.9789
+Valid - Loss: 201.5898 Accuracy: 0.7858
+Epoch: 8
+Train - Loss: 26.0414 Accuracy: 0.9927
+Valid - Loss: 531.9727 Accuracy: 0.5976
+Epoch: 9
+Train - Loss: 40.2125 Accuracy: 0.9853
+Valid - Loss: 215.2733 Accuracy: 0.8030
+Epoch: 10
+Train - Loss: 22.6415 Accuracy: 0.9923
+Valid - Loss: 236.8464 Accuracy: 0.7914
+Epoch: 11
+Train - Loss: 88.5635 Accuracy: 0.9718
+Valid - Loss: 204.2416 Accuracy: 0.7934
+Epoch: 12
+Train - Loss: 13.8566 Accuracy: 0.9972
+Valid - Loss: 281.2713 Accuracy: 0.7501
+Epoch: 13
+Train - Loss: 39.2229 Accuracy: 0.9855
+Valid - Loss: 215.1112 Accuracy: 0.8073
+Epoch: 14
+Train - Loss: 1.2723 Accuracy: 1.0000
+Valid - Loss: 229.9268 Accuracy: 0.8044
+Epoch: 15
+Train - Loss: 59.6897 Accuracy: 0.9791
+Valid - Loss: 265.2391 Accuracy: 0.7444
+Epoch: 16
+Train - Loss: 12.7582 Accuracy: 0.9960
+Valid - Loss: 212.2782 Accuracy: 0.8093
+Epoch: 17
+Train - Loss: 35.2130 Accuracy: 0.9875
+Valid - Loss: 305.7109 Accuracy: 0.7047
+Epoch: 18
+Train - Loss: 13.1654 Accuracy: 0.9961
+Valid - Loss: 227.0690 Accuracy: 0.8073
+Epoch: 19
+Train - Loss: 1.0521 Accuracy: 1.0000
+Valid - Loss: 243.9621 Accuracy: 0.8048

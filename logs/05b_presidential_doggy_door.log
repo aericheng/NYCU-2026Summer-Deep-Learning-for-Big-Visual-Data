@@ -1,0 +1,181 @@
+=== 05b_presidential_doggy_door.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：28/29
+
+--- cell 5 (exec 1) | import torch
+[result] True
+
+--- cell 14 (exec 3) | vgg_model.to(device)
+[result] VGG(
+  (features): Sequential(
+    (0): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): ReLU(inplace=True)
+    (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (5): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (6): ReLU(inplace=True)
+    (7): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (8): ReLU(inplace=True)
+    (9): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (10): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (11): ReLU(inplace=True)
+    (12): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+   …(截斷)
+
+--- cell 16 (exec 4) | vgg_model.requires_grad_(False)
+VGG16 Frozen
+
+--- cell 19 (exec 5) | N_CLASSES = 1
+[result] Sequential(
+  (0): VGG(
+    (features): Sequential(
+      (0): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): ReLU(inplace=True)
+      (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (3): ReLU(inplace=True)
+      (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+      (5): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (6): ReLU(inplace=True)
+      (7): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (8): ReLU(inplace=True)
+      (9): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+      (10): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (11): ReLU(inplace=True)
+      (12): Conv2d(256, 256, kernel …(截斷)
+
+--- cell 21 (exec 6) | for idx, param in enumerate(my_model.parameters()):
+0 False
+1 False
+2 False
+3 False
+4 False
+5 False
+6 False
+7 False
+8 False
+9 False
+10 False
+11 False
+12 False
+13 False
+14 False
+15 False
+16 False
+17 False
+18 False
+19 False
+20 False
+21 False
+22 False
+23 False
+24 False
+25 False
+26 False
+27 False
+28 False
+29 False
+30 False
+31 False
+32 True
+33 True
+
+--- cell 23 (exec 7) | vgg_model.requires_grad_(True)
+VGG16 Unfrozen
+0 True
+1 True
+2 True
+3 True
+4 True
+5 True
+6 True
+7 True
+8 True
+9 True
+10 True
+11 True
+12 True
+13 True
+14 True
+15 True
+16 True
+17 True
+18 True
+19 True
+20 True
+21 True
+22 True
+23 True
+24 True
+25 True
+26 True
+27 True
+28 True
+29 True
+30 True
+31 True
+32 True
+33 True
+
+--- cell 25 (exec 8) | vgg_model.requires_grad_(False)
+VGG16 Frozen
+
+--- cell 51 (exec 18) | epochs = 10
+Epoch: 0
+Train - Loss: 4.1213 Accuracy: 0.4820
+Valid - Loss: 0.5734 Accuracy: 0.6333
+Epoch: 1
+Train - Loss: 2.2364 Accuracy: 0.8633
+Valid - Loss: 0.3964 Accuracy: 0.7667
+Epoch: 2
+Train - Loss: 1.6615 Accuracy: 0.8633
+Valid - Loss: 0.2171 Accuracy: 0.9667
+Epoch: 3
+Train - Loss: 1.7259 Accuracy: 0.8273
+Valid - Loss: 0.1386 Accuracy: 0.9667
+Epoch: 4
+Train - Loss: 1.4286 Accuracy: 0.8705
+Valid - Loss: 0.1272 Accuracy: 0.9667
+Epoch: 5
+Train - Loss: 1.4510 Accuracy: 0.8921
+Valid - Loss: 0.1257 Accuracy: 0.9667
+Epoch: 6
+Train - Loss: 1.3218 Accuracy: 0.8921
+Valid - Loss: 0.1130 Accuracy: 0.9667
+Epoch: 7
+Train - Loss: 1.1266 Accuracy: 0.8921
+Valid - Loss: 0.0946 Accuracy: 0.9667
+Epoch: 8
+Train - Loss: 1.3587 Accuracy: 0.8705
+Valid - Loss: 0.0861 Accuracy: 0.9667
+Epoch: 9
+Train - Loss: 1.3837 Accuracy: 0.8705
+Valid - Loss: 0.0892 Accuracy: 0.9667
+
+--- cell 57 (exec 20) | epochs = 2
+Epoch: 0
+Train - Loss: 1.2915 Accuracy: 0.8849
+Valid - Loss: 0.0853 Accuracy: 0.9667
+Epoch: 1
+Train - Loss: 0.9617 Accuracy: 0.9281
+Valid - Loss: 0.0901 Accuracy: 0.9667
+
+--- cell 64 (exec 23) | make_prediction('data/presidential_doggy_door/valid/bo/bo_20.jpg')
+[result] -5.385146141052246
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 65 (exec 24) | make_prediction('data/presidential_doggy_door/valid/not_bo/121.jpg')
+[result] 8.947153091430664
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 74 (exec 27) | presidential_doggy_door('data/presidential_doggy_door/valid/not_bo/131.jpg')
+That's not Bo! Stay out!
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 75 (exec 28) | presidential_doggy_door('data/presidential_doggy_door/valid/bo/bo_29.jpg')
+It's Bo! Let him in!
+[圖片輸出：matplotlib 圖，見 notebook]

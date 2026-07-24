@@ -1,0 +1,125 @@
+=== 04a_asl_augmentation.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：22/23
+
+--- cell 5 (exec 1) | import torch.nn as nn
+[result] True
+
+--- cell 15 (exec 5) | loss_function = nn.CrossEntropyLoss()
+[result] Sequential(
+  (0): MyConvBlock(
+    (model): Sequential(
+      (0): Conv2d(1, 25, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(25, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0, inplace=False)
+      (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (1): MyConvBlock(
+    (model): Sequential(
+      (0): Conv2d(25, 50, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(50, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0.2, inplace=False)
+      (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (2): MyConvBlock(
+    (model):  …(截斷)
+
+--- cell 19 (exec 6) | row_0 = train_df.head(1)
+[result] torch.Size([1, 28, 28])
+
+--- cell 20 (exec 7) | image = F.to_pil_image(x_0)
+[result] <matplotlib.image.AxesImage at 0x155be1caa50>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 25 (exec 9) | new_x_0 = trans(x_0)
+[result] <matplotlib.image.AxesImage at 0x15585c74f90>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 26 (exec 10) | new_x_0.shape
+[result] torch.Size([1, 28, 28])
+
+--- cell 32 (exec 12) | new_x_0 = trans(x_0)
+[result] <matplotlib.image.AxesImage at 0x15585cb20d0>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 37 (exec 14) | new_x_0 = trans(x_0)
+[result] <matplotlib.image.AxesImage at 0x15585d4b990>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 42 (exec 16) | new_x_0 = trans(x_0)
+[result] <matplotlib.image.AxesImage at 0x155be5bec90>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 47 (exec 18) | new_x_0 = random_transforms(x_0)
+[result] <matplotlib.image.AxesImage at 0x155be622b90>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 54 (exec 21) | epochs = 20
+Epoch: 0
+Train - Loss: 664.3137 Accuracy: 0.7485
+Valid - Loss: 48.6388 Accuracy: 0.9191
+Epoch: 1
+Train - Loss: 114.2013 Accuracy: 0.9571
+Valid - Loss: 48.4889 Accuracy: 0.9269
+Epoch: 2
+Train - Loss: 55.8823 Accuracy: 0.9794
+Valid - Loss: 17.5621 Accuracy: 0.9796
+Epoch: 3
+Train - Loss: 43.0492 Accuracy: 0.9845
+Valid - Loss: 9.9799 Accuracy: 0.9842
+Epoch: 4
+Train - Loss: 37.7675 Accuracy: 0.9858
+Valid - Loss: 12.7764 Accuracy: 0.9773
+Epoch: 5
+Train - Loss: 28.5071 Accuracy: 0.9889
+Valid - Loss: 16.6497 Accuracy: 0.9780
+Epoch: 6
+Train - Loss: 26.5122 Accuracy: 0.9892
+Valid - Loss: 9.5149 Accuracy: 0.9855
+Epoch: 7
+Train - Loss: 22.0746 Accuracy: 0.9917
+Valid - Loss: 17.0405 Accuracy: 0.9770
+Epoch: 8
+Train - Loss: 22.3997 Accuracy: 0.9910
+Valid - Loss: 12.5443 Accuracy: 0.9810
+Epoch: 9
+Train - Loss: 17.4311 Accuracy: 0.9937
+Valid - Loss: 15.3342 Accuracy: 0.9788
+Epoch: 10
+Train - Loss: 20.3979 Accuracy: 0.9922
+Valid - Loss: 17.7799 Accuracy: 0.9769
+Epoch: 11
+Train - Loss: 14.4356 Accuracy: 0.9945
+Valid - Loss: 3.9872 Accuracy: 0.9912
+Epoch: 12
+Train - Loss: 14.1577 Accuracy: 0.9944
+Valid - Loss: 13.3880 Accuracy: 0.9833
+Epoch: 13
+Train - Loss: 15.9456 Accuracy: 0.9943
+Valid - Loss: 5.0034 Accuracy: 0.9912
+Epoch: 14
+Train - Loss: 14.9950 Accuracy: 0.9952
+Valid - Loss: 17.1663 Accuracy: 0.9769
+Epoch: 15
+Train - Loss: 10.9936 Accuracy: 0.9959
+Valid - Loss: 5.0651 Accuracy: 0.9954
+Epoch: 16
+Train - Loss: 13.4497 Accuracy: 0.9950
+Valid - Loss: 17.6781 Accuracy: 0.9838
+Epoch: 17
+Train - Loss: 9.2200 Accuracy: 0.9965
+Valid - Loss: 10.6347 Accuracy: 0.9897
+Epoch: 18
+Train - Loss: 13.2182 Accuracy: 0.9951
+Valid - Loss: 13.4240 Accuracy: 0.9842
+Epoch: 19
+Train - Loss: 10.0432 Accuracy: 0.9960
+Valid - Loss: 25.9880 Accuracy: 0.9700
