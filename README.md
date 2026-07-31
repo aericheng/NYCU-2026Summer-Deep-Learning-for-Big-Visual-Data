@@ -6,7 +6,7 @@ Student ID: [REDACTED]
 - `ee443_hw2_p1.ipynb` — Problem 1: CNN on CIFAR-10 (baseline 56%, improved CNN 84.54% test accuracy)
 - `ee443_hw2_p2.ipynb` — Problem 2: Animal sound classification (SVM & MLP, 5-fold CV)
 - `ee443_hw2_p3.ipynb` — Problem 3: PyTorch MLP on MNIST (2nd model 97.87% test accuracy)
-- `ee443_hw2_p4.ipynb` — Problem 5: Detection with Detectron2
+- `ee443_hw2_p4.ipynb` — Problem 5: Detection with Detectron2 (the handout labels this problem "Problem 5"; the instructor confirmed this is a typo — the problems are P1–P4)
 - `hw2_ans.pdf` — Written answers for all problems (P1 a–h, P2 a–c, P3 a–c, P5 a–f, P6 a–d), including tables, learning curves, detection visualizations, and hand calculations.
 
 ## Note on Problem 5 (Detection)
