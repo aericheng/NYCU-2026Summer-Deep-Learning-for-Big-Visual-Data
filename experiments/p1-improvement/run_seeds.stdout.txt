@@ -1,0 +1,209 @@
+### seed run 2 (seed=20260731) ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung6_seed20260731 === args={'tag': 'rung6_seed20260731', 'model': 'resnet18', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 90, 'batch_size': 256, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'label_smoothing': 0.1, 'schedule': 'cosine', 'warmup_epochs': 3, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 20260731, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 1}
+model=resnet18 n_params=11173962
+Epoch [1/90] train_loss=1.7809 train_acc=0.3965 valid_loss=1.7219 valid_acc=0.4858 elapsed=31.8s
+Epoch [2/90] train_loss=1.3566 train_acc=0.6176 valid_loss=1.4803 valid_acc=0.6138 elapsed=49.5s
+Epoch [3/90] train_loss=1.1381 train_acc=0.7222 valid_loss=1.3069 valid_acc=0.6696 elapsed=65.3s
+Epoch [4/90] train_loss=1.0223 train_acc=0.7774 valid_loss=1.0910 valid_acc=0.7493 elapsed=81.0s
+Epoch [5/90] train_loss=0.9283 train_acc=0.8160 valid_loss=0.9865 valid_acc=0.7925 elapsed=96.8s
+Epoch [6/90] train_loss=0.8805 train_acc=0.8368 valid_loss=0.9523 valid_acc=0.8027 elapsed=112.6s
+Epoch [7/90] train_loss=0.8474 train_acc=0.8508 valid_loss=0.9597 valid_acc=0.7990 elapsed=128.4s
+Epoch [8/90] train_loss=0.8145 train_acc=0.8664 valid_loss=0.9495 valid_acc=0.8106 elapsed=144.2s
+Epoch [9/90] train_loss=0.7976 train_acc=0.8733 valid_loss=0.9188 valid_acc=0.8198 elapsed=160.0s
+Epoch [10/90] train_loss=0.7799 train_acc=0.8798 valid_loss=0.8885 valid_acc=0.8356 elapsed=175.8s
+Epoch [11/90] train_loss=0.7646 train_acc=0.8864 valid_loss=0.8564 valid_acc=0.8509 elapsed=191.6s
+Epoch [12/90] train_loss=0.7461 train_acc=0.8951 valid_loss=1.0251 valid_acc=0.7791 elapsed=207.5s
+Epoch [13/90] train_loss=0.7398 train_acc=0.8975 valid_loss=0.8578 valid_acc=0.8476 elapsed=223.2s
+Epoch [14/90] train_loss=0.7261 train_acc=0.9038 valid_loss=0.8486 valid_acc=0.8491 elapsed=239.0s
+Epoch [15/90] train_loss=0.7178 train_acc=0.9061 valid_loss=0.8612 valid_acc=0.8492 elapsed=254.7s
+Epoch [16/90] train_loss=0.7110 train_acc=0.9096 valid_loss=0.8138 valid_acc=0.8629 elapsed=270.4s
+Epoch [17/90] train_loss=0.7039 train_acc=0.9133 valid_loss=0.8192 valid_acc=0.8666 elapsed=286.2s
+Epoch [18/90] train_loss=0.6963 train_acc=0.9169 valid_loss=0.9582 valid_acc=0.8121 elapsed=302.0s
+Epoch [19/90] train_loss=0.6892 train_acc=0.9193 valid_loss=0.7957 valid_acc=0.8728 elapsed=317.8s
+Epoch [20/90] train_loss=0.6812 train_acc=0.9214 valid_loss=0.7917 valid_acc=0.8762 elapsed=333.6s
+Epoch [21/90] train_loss=0.6780 train_acc=0.9237 valid_loss=0.8317 valid_acc=0.8595 elapsed=349.4s
+Epoch [22/90] train_loss=0.6769 train_acc=0.9235 valid_loss=0.8569 valid_acc=0.8483 elapsed=365.1s
+Epoch [23/90] train_loss=0.6695 train_acc=0.9268 valid_loss=0.8304 valid_acc=0.8603 elapsed=380.8s
+Epoch [24/90] train_loss=0.6647 train_acc=0.9299 valid_loss=0.8040 valid_acc=0.8713 elapsed=396.6s
+Epoch [25/90] train_loss=0.6663 train_acc=0.9283 valid_loss=0.8431 valid_acc=0.8568 elapsed=412.4s
+Epoch [26/90] train_loss=0.6608 train_acc=0.9314 valid_loss=0.8398 valid_acc=0.8603 elapsed=428.1s
+Epoch [27/90] train_loss=0.6523 train_acc=0.9357 valid_loss=0.8277 valid_acc=0.8612 elapsed=443.9s
+Epoch [28/90] train_loss=0.6523 train_acc=0.9343 valid_loss=0.7858 valid_acc=0.8813 elapsed=459.6s
+Epoch [29/90] train_loss=0.6482 train_acc=0.9357 valid_loss=0.7987 valid_acc=0.8766 elapsed=475.4s
+Epoch [30/90] train_loss=0.6426 train_acc=0.9391 valid_loss=0.8227 valid_acc=0.8636 elapsed=491.1s
+Epoch [31/90] train_loss=0.6367 train_acc=0.9412 valid_loss=0.8141 valid_acc=0.8719 elapsed=506.9s
+Epoch [32/90] train_loss=0.6338 train_acc=0.9436 valid_loss=0.7886 valid_acc=0.8813 elapsed=522.6s
+Epoch [33/90] train_loss=0.6335 train_acc=0.9437 valid_loss=0.7994 valid_acc=0.8745 elapsed=538.4s
+Epoch [34/90] train_loss=0.6289 train_acc=0.9438 valid_loss=0.8354 valid_acc=0.8607 elapsed=554.1s
+Epoch [35/90] train_loss=0.6265 train_acc=0.9460 valid_loss=0.8231 valid_acc=0.8682 elapsed=569.8s
+Epoch [36/90] train_loss=0.6249 train_acc=0.9459 valid_loss=0.7997 valid_acc=0.8774 elapsed=585.6s
+Epoch [37/90] train_loss=0.6164 train_acc=0.9500 valid_loss=0.7844 valid_acc=0.8813 elapsed=601.3s
+Epoch [38/90] train_loss=0.6101 train_acc=0.9531 valid_loss=0.7537 valid_acc=0.8899 elapsed=617.1s
+Epoch [39/90] train_loss=0.6109 train_acc=0.9527 valid_loss=0.8364 valid_acc=0.8595 elapsed=632.8s
+Epoch [40/90] train_loss=0.6042 train_acc=0.9552 valid_loss=0.7510 valid_acc=0.8980 elapsed=648.6s
+Epoch [41/90] train_loss=0.6018 train_acc=0.9568 valid_loss=0.7919 valid_acc=0.8810 elapsed=664.4s
+Epoch [42/90] train_loss=0.5979 train_acc=0.9584 valid_loss=0.7653 valid_acc=0.8891 elapsed=680.1s
+Epoch [43/90] train_loss=0.5961 train_acc=0.9589 valid_loss=0.8147 valid_acc=0.8734 elapsed=695.8s
+Epoch [44/90] train_loss=0.5953 train_acc=0.9594 valid_loss=0.7783 valid_acc=0.8888 elapsed=711.6s
+Epoch [45/90] train_loss=0.5872 train_acc=0.9629 valid_loss=0.7421 valid_acc=0.9016 elapsed=727.3s
+Epoch [46/90] train_loss=0.5820 train_acc=0.9651 valid_loss=0.7558 valid_acc=0.8978 elapsed=743.1s
+Epoch [47/90] train_loss=0.5793 train_acc=0.9673 valid_loss=0.7622 valid_acc=0.8881 elapsed=758.8s
+Epoch [48/90] train_loss=0.5736 train_acc=0.9693 valid_loss=0.7210 valid_acc=0.9106 elapsed=774.6s
+Epoch [49/90] train_loss=0.5702 train_acc=0.9706 valid_loss=0.7418 valid_acc=0.8998 elapsed=790.4s
+Epoch [50/90] train_loss=0.5704 train_acc=0.9702 valid_loss=0.7340 valid_acc=0.9059 elapsed=806.1s
+Epoch [51/90] train_loss=0.5657 train_acc=0.9729 valid_loss=0.7338 valid_acc=0.9047 elapsed=821.9s
+Epoch [52/90] train_loss=0.5590 train_acc=0.9754 valid_loss=0.7167 valid_acc=0.9114 elapsed=837.6s
+Epoch [53/90] train_loss=0.5566 train_acc=0.9766 valid_loss=0.7556 valid_acc=0.9002 elapsed=853.4s
+Epoch [54/90] train_loss=0.5513 train_acc=0.9791 valid_loss=0.7744 valid_acc=0.8919 elapsed=869.1s
+Epoch [55/90] train_loss=0.5520 train_acc=0.9789 valid_loss=0.7109 valid_acc=0.9177 elapsed=884.9s
+Epoch [56/90] train_loss=0.5454 train_acc=0.9816 valid_loss=0.7191 valid_acc=0.9156 elapsed=900.7s
+Epoch [57/90] train_loss=0.5404 train_acc=0.9846 valid_loss=0.7007 valid_acc=0.9185 elapsed=916.4s
+Epoch [58/90] train_loss=0.5389 train_acc=0.9844 valid_loss=0.7251 valid_acc=0.9141 elapsed=932.2s
+Epoch [59/90] train_loss=0.5336 train_acc=0.9863 valid_loss=0.7285 valid_acc=0.9102 elapsed=948.0s
+Epoch [60/90] train_loss=0.5343 train_acc=0.9861 valid_loss=0.7145 valid_acc=0.9175 elapsed=963.7s
+Epoch [61/90] train_loss=0.5281 train_acc=0.9893 valid_loss=0.7029 valid_acc=0.9213 elapsed=979.5s
+Epoch [62/90] train_loss=0.5254 train_acc=0.9896 valid_loss=0.7012 valid_acc=0.9231 elapsed=995.2s
+Epoch [63/90] train_loss=0.5210 train_acc=0.9924 valid_loss=0.6957 valid_acc=0.9250 elapsed=1011.0s
+Epoch [64/90] train_loss=0.5170 train_acc=0.9939 valid_loss=0.6971 valid_acc=0.9242 elapsed=1026.8s
+Epoch [65/90] train_loss=0.5157 train_acc=0.9943 valid_loss=0.6904 valid_acc=0.9292 elapsed=1042.6s
+Epoch [66/90] train_loss=0.5132 train_acc=0.9953 valid_loss=0.6891 valid_acc=0.9277 elapsed=1058.4s
+Epoch [67/90] train_loss=0.5121 train_acc=0.9959 valid_loss=0.6787 valid_acc=0.9334 elapsed=1074.1s
+Epoch [68/90] train_loss=0.5082 train_acc=0.9975 valid_loss=0.6745 valid_acc=0.9345 elapsed=1089.9s
+Epoch [69/90] train_loss=0.5073 train_acc=0.9977 valid_loss=0.6740 valid_acc=0.9342 elapsed=1105.7s
+Epoch [70/90] train_loss=0.5067 train_acc=0.9980 valid_loss=0.6669 valid_acc=0.9383 elapsed=1121.5s
+Epoch [71/90] train_loss=0.5055 train_acc=0.9986 valid_loss=0.6657 valid_acc=0.9404 elapsed=1137.2s
+Epoch [72/90] train_loss=0.5038 train_acc=0.9990 valid_loss=0.6675 valid_acc=0.9384 elapsed=1153.0s
+Epoch [73/90] train_loss=0.5030 train_acc=0.9994 valid_loss=0.6601 valid_acc=0.9407 elapsed=1168.8s
+Epoch [74/90] train_loss=0.5028 train_acc=0.9996 valid_loss=0.6640 valid_acc=0.9398 elapsed=1184.5s
+Epoch [75/90] train_loss=0.5022 train_acc=0.9998 valid_loss=0.6600 valid_acc=0.9408 elapsed=1200.3s
+Epoch [76/90] train_loss=0.5019 train_acc=0.9998 valid_loss=0.6557 valid_acc=0.9425 elapsed=1216.1s
+Epoch [77/90] train_loss=0.5019 train_acc=0.9998 valid_loss=0.6579 valid_acc=0.9419 elapsed=1231.9s
+Epoch [78/90] train_loss=0.5019 train_acc=0.9998 valid_loss=0.6580 valid_acc=0.9414 elapsed=1247.6s
+Epoch [79/90] train_loss=0.5018 train_acc=0.9998 valid_loss=0.6564 valid_acc=0.9425 elapsed=1263.3s
+Epoch [80/90] train_loss=0.5016 train_acc=0.9999 valid_loss=0.6562 valid_acc=0.9414 elapsed=1279.1s
+Epoch [81/90] train_loss=0.5015 train_acc=0.9999 valid_loss=0.6565 valid_acc=0.9420 elapsed=1294.8s
+Epoch [82/90] train_loss=0.5015 train_acc=0.9998 valid_loss=0.6547 valid_acc=0.9427 elapsed=1310.6s
+Epoch [83/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6541 valid_acc=0.9438 elapsed=1326.3s
+Epoch [84/90] train_loss=0.5015 train_acc=0.9998 valid_loss=0.6548 valid_acc=0.9433 elapsed=1342.1s
+Epoch [85/90] train_loss=0.5013 train_acc=1.0000 valid_loss=0.6545 valid_acc=0.9434 elapsed=1357.9s
+Epoch [86/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6549 valid_acc=0.9430 elapsed=1373.6s
+Epoch [87/90] train_loss=0.5015 train_acc=0.9999 valid_loss=0.6542 valid_acc=0.9431 elapsed=1389.3s
+Epoch [88/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6548 valid_acc=0.9425 elapsed=1405.0s
+Epoch [89/90] train_loss=0.5013 train_acc=0.9999 valid_loss=0.6547 valid_acc=0.9434 elapsed=1420.8s
+Epoch [90/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6546 valid_acc=0.9422 elapsed=1436.5s
+RESULT tag=rung6_seed20260731 test_acc=93.99% best_valid_acc=94.38% epochs_ran=90/90 elapsed=1436.5s per_epoch=15.96s
+### seed run 3 (seed=777) ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung6_seed777 === args={'tag': 'rung6_seed777', 'model': 'resnet18', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 90, 'batch_size': 256, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'label_smoothing': 0.1, 'schedule': 'cosine', 'warmup_epochs': 3, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 777, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 1}
+model=resnet18 n_params=11173962
+Epoch [1/90] train_loss=1.7547 train_acc=0.4172 valid_loss=1.4328 valid_acc=0.5826 elapsed=31.2s
+Epoch [2/90] train_loss=1.3338 train_acc=0.6281 valid_loss=1.3908 valid_acc=0.6374 elapsed=47.0s
+Epoch [3/90] train_loss=1.1270 train_acc=0.7271 valid_loss=1.4183 valid_acc=0.6325 elapsed=62.7s
+Epoch [4/90] train_loss=1.0066 train_acc=0.7843 valid_loss=1.1541 valid_acc=0.7217 elapsed=78.4s
+Epoch [5/90] train_loss=0.9262 train_acc=0.8188 valid_loss=1.2604 valid_acc=0.6891 elapsed=94.2s
+Epoch [6/90] train_loss=0.8787 train_acc=0.8381 valid_loss=0.9353 valid_acc=0.8070 elapsed=110.0s
+Epoch [7/90] train_loss=0.8450 train_acc=0.8524 valid_loss=0.9894 valid_acc=0.7849 elapsed=125.8s
+Epoch [8/90] train_loss=0.8152 train_acc=0.8661 valid_loss=0.9692 valid_acc=0.8048 elapsed=141.5s
+Epoch [9/90] train_loss=0.7905 train_acc=0.8759 valid_loss=0.9471 valid_acc=0.8080 elapsed=157.3s
+Epoch [10/90] train_loss=0.7787 train_acc=0.8813 valid_loss=0.8643 valid_acc=0.8404 elapsed=173.1s
+Epoch [11/90] train_loss=0.7615 train_acc=0.8868 valid_loss=0.8436 valid_acc=0.8548 elapsed=188.9s
+Epoch [12/90] train_loss=0.7459 train_acc=0.8936 valid_loss=0.9344 valid_acc=0.8112 elapsed=204.7s
+Epoch [13/90] train_loss=0.7389 train_acc=0.8983 valid_loss=0.8228 valid_acc=0.8587 elapsed=220.4s
+Epoch [14/90] train_loss=0.7272 train_acc=0.9034 valid_loss=0.8494 valid_acc=0.8539 elapsed=236.2s
+Epoch [15/90] train_loss=0.7141 train_acc=0.9094 valid_loss=0.8713 valid_acc=0.8443 elapsed=252.0s
+Epoch [16/90] train_loss=0.7051 train_acc=0.9123 valid_loss=0.8708 valid_acc=0.8366 elapsed=267.8s
+Epoch [17/90] train_loss=0.7018 train_acc=0.9141 valid_loss=0.8804 valid_acc=0.8376 elapsed=283.5s
+Epoch [18/90] train_loss=0.6962 train_acc=0.9165 valid_loss=0.7896 valid_acc=0.8798 elapsed=299.3s
+Epoch [19/90] train_loss=0.6858 train_acc=0.9196 valid_loss=0.8320 valid_acc=0.8583 elapsed=315.1s
+Epoch [20/90] train_loss=0.6823 train_acc=0.9229 valid_loss=0.8069 valid_acc=0.8666 elapsed=330.8s
+Epoch [21/90] train_loss=0.6803 train_acc=0.9226 valid_loss=0.8535 valid_acc=0.8486 elapsed=346.6s
+Epoch [22/90] train_loss=0.6766 train_acc=0.9251 valid_loss=0.7753 valid_acc=0.8791 elapsed=362.3s
+Epoch [23/90] train_loss=0.6705 train_acc=0.9273 valid_loss=0.8615 valid_acc=0.8424 elapsed=378.1s
+Epoch [24/90] train_loss=0.6682 train_acc=0.9270 valid_loss=0.8462 valid_acc=0.8547 elapsed=393.8s
+Epoch [25/90] train_loss=0.6635 train_acc=0.9299 valid_loss=0.7990 valid_acc=0.8749 elapsed=409.5s
+Epoch [26/90] train_loss=0.6550 train_acc=0.9341 valid_loss=0.8472 valid_acc=0.8575 elapsed=425.3s
+Epoch [27/90] train_loss=0.6512 train_acc=0.9348 valid_loss=0.8754 valid_acc=0.8458 elapsed=441.0s
+Epoch [28/90] train_loss=0.6497 train_acc=0.9356 valid_loss=0.8304 valid_acc=0.8614 elapsed=456.8s
+Epoch [29/90] train_loss=0.6475 train_acc=0.9370 valid_loss=0.8376 valid_acc=0.8578 elapsed=472.5s
+Epoch [30/90] train_loss=0.6409 train_acc=0.9392 valid_loss=0.8559 valid_acc=0.8556 elapsed=488.2s
+Epoch [31/90] train_loss=0.6410 train_acc=0.9398 valid_loss=0.8325 valid_acc=0.8626 elapsed=504.0s
+Epoch [32/90] train_loss=0.6336 train_acc=0.9434 valid_loss=0.8069 valid_acc=0.8737 elapsed=519.7s
+Epoch [33/90] train_loss=0.6357 train_acc=0.9422 valid_loss=0.8388 valid_acc=0.8601 elapsed=535.5s
+Epoch [34/90] train_loss=0.6297 train_acc=0.9451 valid_loss=0.7815 valid_acc=0.8794 elapsed=551.2s
+Epoch [35/90] train_loss=0.6247 train_acc=0.9466 valid_loss=0.7551 valid_acc=0.8918 elapsed=567.0s
+Epoch [36/90] train_loss=0.6222 train_acc=0.9486 valid_loss=0.8028 valid_acc=0.8803 elapsed=582.7s
+Epoch [37/90] train_loss=0.6176 train_acc=0.9499 valid_loss=0.8084 valid_acc=0.8714 elapsed=598.5s
+Epoch [38/90] train_loss=0.6118 train_acc=0.9530 valid_loss=0.7814 valid_acc=0.8860 elapsed=614.2s
+Epoch [39/90] train_loss=0.6075 train_acc=0.9543 valid_loss=0.7811 valid_acc=0.8798 elapsed=629.9s
+Epoch [40/90] train_loss=0.6056 train_acc=0.9550 valid_loss=0.8147 valid_acc=0.8714 elapsed=645.7s
+Epoch [41/90] train_loss=0.5999 train_acc=0.9579 valid_loss=0.7836 valid_acc=0.8802 elapsed=661.4s
+Epoch [42/90] train_loss=0.5958 train_acc=0.9598 valid_loss=0.7513 valid_acc=0.8955 elapsed=677.1s
+Epoch [43/90] train_loss=0.5965 train_acc=0.9595 valid_loss=0.8094 valid_acc=0.8797 elapsed=692.9s
+Epoch [44/90] train_loss=0.5916 train_acc=0.9623 valid_loss=0.7400 valid_acc=0.9016 elapsed=708.7s
+Epoch [45/90] train_loss=0.5836 train_acc=0.9652 valid_loss=0.7170 valid_acc=0.9126 elapsed=724.4s
+Epoch [46/90] train_loss=0.5814 train_acc=0.9658 valid_loss=0.7810 valid_acc=0.8921 elapsed=740.2s
+Epoch [47/90] train_loss=0.5782 train_acc=0.9669 valid_loss=0.7745 valid_acc=0.8940 elapsed=756.0s
+Epoch [48/90] train_loss=0.5765 train_acc=0.9674 valid_loss=0.7572 valid_acc=0.8961 elapsed=771.7s
+Epoch [49/90] train_loss=0.5711 train_acc=0.9708 valid_loss=0.7201 valid_acc=0.9072 elapsed=787.5s
+Epoch [50/90] train_loss=0.5673 train_acc=0.9715 valid_loss=0.7653 valid_acc=0.8893 elapsed=803.2s
+Epoch [51/90] train_loss=0.5640 train_acc=0.9736 valid_loss=0.7386 valid_acc=0.9045 elapsed=818.9s
+Epoch [52/90] train_loss=0.5620 train_acc=0.9736 valid_loss=0.7560 valid_acc=0.8934 elapsed=834.7s
+Epoch [53/90] train_loss=0.5585 train_acc=0.9749 valid_loss=0.7486 valid_acc=0.9024 elapsed=850.4s
+Epoch [54/90] train_loss=0.5484 train_acc=0.9807 valid_loss=0.7437 valid_acc=0.9019 elapsed=866.1s
+Epoch [55/90] train_loss=0.5513 train_acc=0.9788 valid_loss=0.7488 valid_acc=0.8979 elapsed=881.9s
+Epoch [56/90] train_loss=0.5476 train_acc=0.9806 valid_loss=0.7335 valid_acc=0.9096 elapsed=897.6s
+Epoch [57/90] train_loss=0.5375 train_acc=0.9854 valid_loss=0.7814 valid_acc=0.8938 elapsed=913.4s
+Epoch [58/90] train_loss=0.5373 train_acc=0.9852 valid_loss=0.7301 valid_acc=0.9139 elapsed=929.1s
+Epoch [59/90] train_loss=0.5342 train_acc=0.9866 valid_loss=0.7376 valid_acc=0.9059 elapsed=944.9s
+Epoch [60/90] train_loss=0.5305 train_acc=0.9885 valid_loss=0.7208 valid_acc=0.9154 elapsed=960.6s
+Epoch [61/90] train_loss=0.5267 train_acc=0.9894 valid_loss=0.7124 valid_acc=0.9209 elapsed=976.4s
+Epoch [62/90] train_loss=0.5236 train_acc=0.9906 valid_loss=0.7142 valid_acc=0.9179 elapsed=992.2s
+Epoch [63/90] train_loss=0.5237 train_acc=0.9909 valid_loss=0.7129 valid_acc=0.9203 elapsed=1007.9s
+Epoch [64/90] train_loss=0.5218 train_acc=0.9918 valid_loss=0.6947 valid_acc=0.9266 elapsed=1023.7s
+Epoch [65/90] train_loss=0.5167 train_acc=0.9939 valid_loss=0.6874 valid_acc=0.9275 elapsed=1039.5s
+Epoch [66/90] train_loss=0.5155 train_acc=0.9946 valid_loss=0.7064 valid_acc=0.9234 elapsed=1055.3s
+Epoch [67/90] train_loss=0.5123 train_acc=0.9961 valid_loss=0.6904 valid_acc=0.9293 elapsed=1071.0s
+Epoch [68/90] train_loss=0.5086 train_acc=0.9975 valid_loss=0.6860 valid_acc=0.9320 elapsed=1086.8s
+Epoch [69/90] train_loss=0.5086 train_acc=0.9974 valid_loss=0.6720 valid_acc=0.9348 elapsed=1102.5s
+Epoch [70/90] train_loss=0.5054 train_acc=0.9987 valid_loss=0.6714 valid_acc=0.9373 elapsed=1118.3s
+Epoch [71/90] train_loss=0.5047 train_acc=0.9988 valid_loss=0.6646 valid_acc=0.9388 elapsed=1134.1s
+Epoch [72/90] train_loss=0.5039 train_acc=0.9992 valid_loss=0.6636 valid_acc=0.9406 elapsed=1149.9s
+Epoch [73/90] train_loss=0.5039 train_acc=0.9990 valid_loss=0.6725 valid_acc=0.9364 elapsed=1165.7s
+Epoch [74/90] train_loss=0.5029 train_acc=0.9996 valid_loss=0.6565 valid_acc=0.9438 elapsed=1181.4s
+Epoch [75/90] train_loss=0.5025 train_acc=0.9997 valid_loss=0.6541 valid_acc=0.9450 elapsed=1197.2s
+Epoch [76/90] train_loss=0.5023 train_acc=0.9997 valid_loss=0.6518 valid_acc=0.9456 elapsed=1212.9s
+Epoch [77/90] train_loss=0.5022 train_acc=0.9997 valid_loss=0.6540 valid_acc=0.9439 elapsed=1228.7s
+Epoch [78/90] train_loss=0.5019 train_acc=0.9998 valid_loss=0.6513 valid_acc=0.9448 elapsed=1244.5s
+Epoch [79/90] train_loss=0.5019 train_acc=0.9998 valid_loss=0.6491 valid_acc=0.9459 elapsed=1260.2s
+Epoch [80/90] train_loss=0.5016 train_acc=0.9999 valid_loss=0.6494 valid_acc=0.9459 elapsed=1276.0s
+Epoch [81/90] train_loss=0.5017 train_acc=0.9999 valid_loss=0.6484 valid_acc=0.9469 elapsed=1291.7s
+Epoch [82/90] train_loss=0.5017 train_acc=0.9999 valid_loss=0.6497 valid_acc=0.9463 elapsed=1307.5s
+Epoch [83/90] train_loss=0.5016 train_acc=0.9998 valid_loss=0.6495 valid_acc=0.9460 elapsed=1323.2s
+Epoch [84/90] train_loss=0.5015 train_acc=0.9998 valid_loss=0.6489 valid_acc=0.9470 elapsed=1338.9s
+Epoch [85/90] train_loss=0.5016 train_acc=0.9999 valid_loss=0.6486 valid_acc=0.9466 elapsed=1354.7s
+Epoch [86/90] train_loss=0.5016 train_acc=0.9998 valid_loss=0.6483 valid_acc=0.9469 elapsed=1370.4s
+Epoch [87/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6483 valid_acc=0.9465 elapsed=1386.2s
+Epoch [88/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6486 valid_acc=0.9460 elapsed=1401.9s
+Epoch [89/90] train_loss=0.5014 train_acc=0.9999 valid_loss=0.6482 valid_acc=0.9462 elapsed=1417.6s
+Epoch [90/90] train_loss=0.5013 train_acc=0.9999 valid_loss=0.6483 valid_acc=0.9459 elapsed=1433.4s
+RESULT tag=rung6_seed777 test_acc=93.97% best_valid_acc=94.70% epochs_ran=90/90 elapsed=1433.4s per_epoch=15.93s
+### ALL SEED RUNS DONE ###
