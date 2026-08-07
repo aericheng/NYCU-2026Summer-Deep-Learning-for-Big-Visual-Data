@@ -4,6 +4,21 @@
 
 本資料夾對應課程「從 Google Colab 虛擬機到自己的 GPU」實作作業，四種執行方式的產出與證據索引如下。
 
+## 講義第 8 節「繳交內容」對照
+
+| 講義要求檔案 | 本繳交對應 |
+|-------------|-----------|
+| README.md | 本檔 |
+| train.ipynb（互動式開發版本） | `../notebooks/07_assessment.ipynb`（原始互動式版本，含完整執行輸出）＋`analyze_metrics.ipynb`（結果分析） |
+| train.py（終端機執行版本） | `../scripts/train.py` |
+| requirements.txt | `requirements.txt` |
+| logs/exp01.log | `outputs/exp01/exp01.log` |
+| outputs/exp01/checkpoint.pt | `outputs/exp01/checkpoint_head.pt`（見下方說明） |
+| outputs/exp01/metrics.json | `outputs/exp01/metrics.json` |
+| report.pdf 或報告段落 | `分析報告.md` |
+
+**關於 checkpoint**：完整模型權重 456 MB，超過 GitHub 單檔 100 MB 上限，無法納入版控。此處提供任務特定分類層的權重（`checkpoint_head.pt`，7.8 MB，含 Linear 4096→500→6 共 205 萬參數）；VGG16 features 與 classifier[0] 為 torchvision IMAGENET1K_V1 預訓練權重，經 lr=1e-6 微調 4 epochs。完整權重以 `scripts/train.py`（seed=42 已固定）重跑即可重現。
+
 ## 評分項目對照
 
 | 評分項目 | 佔比 | 產出檔案 | 狀態 |
