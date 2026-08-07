@@ -1,0 +1,12 @@
+=== B. Local workstation environment ===
+timestamp: 2026-08-07 14:09:41
+platform : Windows-10-10.0.26200-SP0
+python   : 3.11.9
+torch    : 2.11.0+cu128
+gpu      : NVIDIA GeForce RTX 5070 Ti
+capability: (12, 0)
+arch list: ['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+
+fp32: 50 x 4096^2 matmul in 0.206s -> 33.35 TFLOPS
+fp16: 50 x 4096^2 matmul in 0.071s -> 96.50 TFLOPS
+VRAM total: 15.9 GB
