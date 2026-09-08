@@ -1,0 +1,325 @@
+### rung0b: baseline, 40ep fixed, no norm/aug (matched-budget anchor) ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung0b_baseline_40ep === args={'tag': 'rung0b_baseline_40ep', 'model': 'better_cnn', 'width': 64, 'model_dropout': 0.0, 'augment': 0, 'normalize': 0, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.03, 'momentum': 0.7, 'weight_decay': 0.0, 'label_smoothing': 0.0, 'schedule': 'none', 'warmup_epochs': 0, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=better_cnn n_params=815530
+Epoch [1/40] train_loss=1.5576 train_acc=0.4273 valid_loss=1.2953 valid_acc=0.5291 elapsed=17.5s
+Epoch [2/40] train_loss=1.1580 train_acc=0.5814 valid_loss=1.1713 valid_acc=0.5863 elapsed=19.4s
+Epoch [3/40] train_loss=0.9804 train_acc=0.6493 valid_loss=0.9237 valid_acc=0.6743 elapsed=21.4s
+Epoch [4/40] train_loss=0.8805 train_acc=0.6882 valid_loss=0.9522 valid_acc=0.6677 elapsed=23.3s
+Epoch [5/40] train_loss=0.8060 train_acc=0.7136 valid_loss=0.9023 valid_acc=0.6853 elapsed=25.3s
+Epoch [6/40] train_loss=0.7480 train_acc=0.7352 valid_loss=0.7181 valid_acc=0.7464 elapsed=27.2s
+Epoch [7/40] train_loss=0.7031 train_acc=0.7525 valid_loss=0.7696 valid_acc=0.7274 elapsed=29.1s
+Epoch [8/40] train_loss=0.6703 train_acc=0.7637 valid_loss=1.1954 valid_acc=0.6205 elapsed=31.0s
+Epoch [9/40] train_loss=0.6345 train_acc=0.7768 valid_loss=0.7529 valid_acc=0.7547 elapsed=32.9s
+Epoch [10/40] train_loss=0.6143 train_acc=0.7848 valid_loss=0.6608 valid_acc=0.7665 elapsed=34.8s
+Epoch [11/40] train_loss=0.5807 train_acc=0.7957 valid_loss=0.6342 valid_acc=0.7788 elapsed=36.7s
+Epoch [12/40] train_loss=0.5599 train_acc=0.8039 valid_loss=0.5639 valid_acc=0.8059 elapsed=38.6s
+Epoch [13/40] train_loss=0.5368 train_acc=0.8122 valid_loss=0.5801 valid_acc=0.8023 elapsed=40.5s
+Epoch [14/40] train_loss=0.5170 train_acc=0.8188 valid_loss=0.6435 valid_acc=0.7856 elapsed=42.5s
+Epoch [15/40] train_loss=0.4994 train_acc=0.8263 valid_loss=0.6693 valid_acc=0.7791 elapsed=44.5s
+Epoch [16/40] train_loss=0.4812 train_acc=0.8310 valid_loss=0.6291 valid_acc=0.7820 elapsed=46.4s
+Epoch [17/40] train_loss=0.4665 train_acc=0.8362 valid_loss=0.5899 valid_acc=0.7946 elapsed=48.3s
+Epoch [18/40] train_loss=0.4502 train_acc=0.8428 valid_loss=0.5111 valid_acc=0.8189 elapsed=50.2s
+Epoch [19/40] train_loss=0.4372 train_acc=0.8462 valid_loss=0.5774 valid_acc=0.8066 elapsed=52.1s
+Epoch [20/40] train_loss=0.4247 train_acc=0.8503 valid_loss=0.5117 valid_acc=0.8249 elapsed=54.0s
+Epoch [21/40] train_loss=0.4126 train_acc=0.8558 valid_loss=0.6210 valid_acc=0.7913 elapsed=55.9s
+Epoch [22/40] train_loss=0.3985 train_acc=0.8590 valid_loss=0.5070 valid_acc=0.8295 elapsed=57.8s
+Epoch [23/40] train_loss=0.3924 train_acc=0.8627 valid_loss=0.4758 valid_acc=0.8375 elapsed=59.7s
+Epoch [24/40] train_loss=0.3788 train_acc=0.8665 valid_loss=0.5148 valid_acc=0.8258 elapsed=61.5s
+Epoch [25/40] train_loss=0.3645 train_acc=0.8720 valid_loss=0.5405 valid_acc=0.8198 elapsed=63.5s
+Epoch [26/40] train_loss=0.3542 train_acc=0.8741 valid_loss=0.5668 valid_acc=0.8149 elapsed=65.4s
+Epoch [27/40] train_loss=0.3490 train_acc=0.8755 valid_loss=0.4947 valid_acc=0.8394 elapsed=67.3s
+Epoch [28/40] train_loss=0.3380 train_acc=0.8790 valid_loss=0.4961 valid_acc=0.8329 elapsed=69.1s
+Epoch [29/40] train_loss=0.3329 train_acc=0.8808 valid_loss=0.4881 valid_acc=0.8360 elapsed=71.0s
+Epoch [30/40] train_loss=0.3227 train_acc=0.8853 valid_loss=0.4992 valid_acc=0.8362 elapsed=72.9s
+Epoch [31/40] train_loss=0.3088 train_acc=0.8899 valid_loss=0.4804 valid_acc=0.8424 elapsed=74.8s
+Epoch [32/40] train_loss=0.3107 train_acc=0.8905 valid_loss=0.6155 valid_acc=0.8079 elapsed=76.7s
+Epoch [33/40] train_loss=0.2972 train_acc=0.8941 valid_loss=0.5505 valid_acc=0.8282 elapsed=78.6s
+Epoch [34/40] train_loss=0.2898 train_acc=0.8970 valid_loss=0.4977 valid_acc=0.8430 elapsed=80.4s
+Epoch [35/40] train_loss=0.2851 train_acc=0.8987 valid_loss=0.4763 valid_acc=0.8457 elapsed=82.3s
+Epoch [36/40] train_loss=0.2779 train_acc=0.9014 valid_loss=0.5401 valid_acc=0.8287 elapsed=84.2s
+Epoch [37/40] train_loss=0.2708 train_acc=0.9036 valid_loss=0.5039 valid_acc=0.8395 elapsed=86.1s
+Epoch [38/40] train_loss=0.2672 train_acc=0.9050 valid_loss=0.4907 valid_acc=0.8418 elapsed=88.0s
+Epoch [39/40] train_loss=0.2651 train_acc=0.9045 valid_loss=0.4962 valid_acc=0.8409 elapsed=89.9s
+Epoch [40/40] train_loss=0.2531 train_acc=0.9095 valid_loss=0.5214 valid_acc=0.8394 elapsed=91.7s
+RESULT tag=rung0b_baseline_40ep test_acc=84.62% best_valid_acc=84.57% epochs_ran=40/40 elapsed=91.7s per_epoch=2.29s
+### rung1: + normalization only ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung1_plus_norm === args={'tag': 'rung1_plus_norm', 'model': 'better_cnn', 'width': 64, 'model_dropout': 0.0, 'augment': 0, 'normalize': 1, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.03, 'momentum': 0.7, 'weight_decay': 0.0, 'label_smoothing': 0.0, 'schedule': 'none', 'warmup_epochs': 0, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=better_cnn n_params=815530
+Epoch [1/40] train_loss=1.5323 train_acc=0.4378 valid_loss=1.2548 valid_acc=0.5543 elapsed=17.6s
+Epoch [2/40] train_loss=1.1489 train_acc=0.5819 valid_loss=1.1322 valid_acc=0.6147 elapsed=19.7s
+Epoch [3/40] train_loss=0.9802 train_acc=0.6487 valid_loss=0.8358 valid_acc=0.6998 elapsed=21.7s
+Epoch [4/40] train_loss=0.8756 train_acc=0.6901 valid_loss=0.7593 valid_acc=0.7288 elapsed=23.7s
+Epoch [5/40] train_loss=0.8007 train_acc=0.7175 valid_loss=0.7244 valid_acc=0.7447 elapsed=25.6s
+Epoch [6/40] train_loss=0.7460 train_acc=0.7358 valid_loss=0.7179 valid_acc=0.7433 elapsed=27.6s
+Epoch [7/40] train_loss=0.7016 train_acc=0.7531 valid_loss=0.6652 valid_acc=0.7664 elapsed=29.6s
+Epoch [8/40] train_loss=0.6683 train_acc=0.7646 valid_loss=0.6437 valid_acc=0.7707 elapsed=31.6s
+Epoch [9/40] train_loss=0.6298 train_acc=0.7800 valid_loss=0.6047 valid_acc=0.7918 elapsed=33.6s
+Epoch [10/40] train_loss=0.6119 train_acc=0.7853 valid_loss=0.6045 valid_acc=0.7863 elapsed=35.6s
+Epoch [11/40] train_loss=0.5784 train_acc=0.7964 valid_loss=0.6056 valid_acc=0.7894 elapsed=37.6s
+Epoch [12/40] train_loss=0.5550 train_acc=0.8063 valid_loss=0.5607 valid_acc=0.8019 elapsed=39.5s
+Epoch [13/40] train_loss=0.5383 train_acc=0.8124 valid_loss=0.5319 valid_acc=0.8138 elapsed=41.6s
+Epoch [14/40] train_loss=0.5144 train_acc=0.8194 valid_loss=0.5218 valid_acc=0.8218 elapsed=43.6s
+Epoch [15/40] train_loss=0.4974 train_acc=0.8268 valid_loss=0.5253 valid_acc=0.8190 elapsed=45.7s
+Epoch [16/40] train_loss=0.4812 train_acc=0.8307 valid_loss=0.5394 valid_acc=0.8129 elapsed=47.6s
+Epoch [17/40] train_loss=0.4668 train_acc=0.8361 valid_loss=0.5757 valid_acc=0.8072 elapsed=49.6s
+Epoch [18/40] train_loss=0.4507 train_acc=0.8418 valid_loss=0.5180 valid_acc=0.8197 elapsed=51.5s
+Epoch [19/40] train_loss=0.4343 train_acc=0.8489 valid_loss=0.4984 valid_acc=0.8264 elapsed=53.5s
+Epoch [20/40] train_loss=0.4213 train_acc=0.8522 valid_loss=0.4882 valid_acc=0.8322 elapsed=55.5s
+Epoch [21/40] train_loss=0.4092 train_acc=0.8565 valid_loss=0.4780 valid_acc=0.8319 elapsed=57.6s
+Epoch [22/40] train_loss=0.4000 train_acc=0.8596 valid_loss=0.4928 valid_acc=0.8359 elapsed=59.5s
+Epoch [23/40] train_loss=0.3902 train_acc=0.8644 valid_loss=0.4679 valid_acc=0.8396 elapsed=61.5s
+Epoch [24/40] train_loss=0.3832 train_acc=0.8664 valid_loss=0.4994 valid_acc=0.8294 elapsed=63.6s
+Epoch [25/40] train_loss=0.3661 train_acc=0.8702 valid_loss=0.5009 valid_acc=0.8303 elapsed=65.7s
+Epoch [26/40] train_loss=0.3548 train_acc=0.8753 valid_loss=0.4724 valid_acc=0.8374 elapsed=67.7s
+Epoch [27/40] train_loss=0.3441 train_acc=0.8786 valid_loss=0.4743 valid_acc=0.8417 elapsed=69.7s
+Epoch [28/40] train_loss=0.3424 train_acc=0.8790 valid_loss=0.4400 valid_acc=0.8516 elapsed=71.7s
+Epoch [29/40] train_loss=0.3289 train_acc=0.8853 valid_loss=0.4651 valid_acc=0.8395 elapsed=73.6s
+Epoch [30/40] train_loss=0.3190 train_acc=0.8888 valid_loss=0.4742 valid_acc=0.8457 elapsed=75.6s
+Epoch [31/40] train_loss=0.3108 train_acc=0.8904 valid_loss=0.4745 valid_acc=0.8426 elapsed=77.6s
+Epoch [32/40] train_loss=0.3100 train_acc=0.8905 valid_loss=0.4811 valid_acc=0.8414 elapsed=79.5s
+Epoch [33/40] train_loss=0.2970 train_acc=0.8942 valid_loss=0.4902 valid_acc=0.8432 elapsed=81.5s
+Epoch [34/40] train_loss=0.2940 train_acc=0.8963 valid_loss=0.4941 valid_acc=0.8402 elapsed=83.5s
+Epoch [35/40] train_loss=0.2838 train_acc=0.8995 valid_loss=0.4598 valid_acc=0.8526 elapsed=85.5s
+Epoch [36/40] train_loss=0.2772 train_acc=0.9015 valid_loss=0.4798 valid_acc=0.8453 elapsed=87.5s
+Epoch [37/40] train_loss=0.2706 train_acc=0.9028 valid_loss=0.4982 valid_acc=0.8422 elapsed=89.5s
+Epoch [38/40] train_loss=0.2668 train_acc=0.9046 valid_loss=0.4687 valid_acc=0.8491 elapsed=91.5s
+Epoch [39/40] train_loss=0.2554 train_acc=0.9095 valid_loss=0.4733 valid_acc=0.8497 elapsed=93.5s
+Epoch [40/40] train_loss=0.2541 train_acc=0.9103 valid_loss=0.4704 valid_acc=0.8499 elapsed=95.5s
+RESULT tag=rung1_plus_norm test_acc=84.89% best_valid_acc=85.26% epochs_ran=40/40 elapsed=95.5s per_epoch=2.39s
+### rung2: + augmentation (crop+flip) ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung2_plus_aug === args={'tag': 'rung2_plus_aug', 'model': 'better_cnn', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.03, 'momentum': 0.7, 'weight_decay': 0.0, 'label_smoothing': 0.0, 'schedule': 'none', 'warmup_epochs': 0, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=better_cnn n_params=815530
+Epoch [1/40] train_loss=1.6905 train_acc=0.3716 valid_loss=1.4236 valid_acc=0.4888 elapsed=17.3s
+Epoch [2/40] train_loss=1.3648 train_acc=0.4994 valid_loss=1.4346 valid_acc=0.5050 elapsed=19.4s
+Epoch [3/40] train_loss=1.1797 train_acc=0.5741 valid_loss=1.0043 valid_acc=0.6384 elapsed=21.6s
+Epoch [4/40] train_loss=1.0714 train_acc=0.6150 valid_loss=0.9619 valid_acc=0.6553 elapsed=23.6s
+Epoch [5/40] train_loss=0.9836 train_acc=0.6473 valid_loss=0.8444 valid_acc=0.6992 elapsed=25.6s
+Epoch [6/40] train_loss=0.9205 train_acc=0.6702 valid_loss=0.8365 valid_acc=0.7036 elapsed=27.6s
+Epoch [7/40] train_loss=0.8744 train_acc=0.6891 valid_loss=0.7578 valid_acc=0.7296 elapsed=29.6s
+Epoch [8/40] train_loss=0.8325 train_acc=0.7064 valid_loss=0.7461 valid_acc=0.7373 elapsed=31.7s
+Epoch [9/40] train_loss=0.8020 train_acc=0.7178 valid_loss=0.7770 valid_acc=0.7353 elapsed=33.7s
+Epoch [10/40] train_loss=0.7801 train_acc=0.7281 valid_loss=0.7595 valid_acc=0.7365 elapsed=35.7s
+Epoch [11/40] train_loss=0.7470 train_acc=0.7359 valid_loss=0.6418 valid_acc=0.7764 elapsed=37.6s
+Epoch [12/40] train_loss=0.7263 train_acc=0.7441 valid_loss=0.6584 valid_acc=0.7691 elapsed=39.6s
+Epoch [13/40] train_loss=0.7068 train_acc=0.7550 valid_loss=0.5794 valid_acc=0.8002 elapsed=41.6s
+Epoch [14/40] train_loss=0.6867 train_acc=0.7602 valid_loss=0.6792 valid_acc=0.7638 elapsed=43.7s
+Epoch [15/40] train_loss=0.6699 train_acc=0.7664 valid_loss=0.6211 valid_acc=0.7839 elapsed=45.7s
+Epoch [16/40] train_loss=0.6569 train_acc=0.7692 valid_loss=0.6467 valid_acc=0.7757 elapsed=47.7s
+Epoch [17/40] train_loss=0.6435 train_acc=0.7737 valid_loss=0.5982 valid_acc=0.7929 elapsed=49.7s
+Epoch [18/40] train_loss=0.6302 train_acc=0.7811 valid_loss=0.6365 valid_acc=0.7763 elapsed=51.7s
+Epoch [19/40] train_loss=0.6171 train_acc=0.7860 valid_loss=0.6479 valid_acc=0.7795 elapsed=53.7s
+Epoch [20/40] train_loss=0.6097 train_acc=0.7876 valid_loss=0.5236 valid_acc=0.8143 elapsed=55.7s
+Epoch [21/40] train_loss=0.5937 train_acc=0.7921 valid_loss=0.5574 valid_acc=0.8039 elapsed=57.7s
+Epoch [22/40] train_loss=0.5829 train_acc=0.7994 valid_loss=0.5359 valid_acc=0.8145 elapsed=59.8s
+Epoch [23/40] train_loss=0.5793 train_acc=0.7991 valid_loss=0.5359 valid_acc=0.8189 elapsed=61.8s
+Epoch [24/40] train_loss=0.5702 train_acc=0.8015 valid_loss=0.5268 valid_acc=0.8247 elapsed=63.8s
+Epoch [25/40] train_loss=0.5544 train_acc=0.8077 valid_loss=0.5312 valid_acc=0.8164 elapsed=65.8s
+Epoch [26/40] train_loss=0.5486 train_acc=0.8098 valid_loss=0.4919 valid_acc=0.8266 elapsed=67.8s
+Epoch [27/40] train_loss=0.5444 train_acc=0.8107 valid_loss=0.5343 valid_acc=0.8172 elapsed=69.8s
+Epoch [28/40] train_loss=0.5379 train_acc=0.8121 valid_loss=0.4932 valid_acc=0.8306 elapsed=71.8s
+Epoch [29/40] train_loss=0.5279 train_acc=0.8158 valid_loss=0.4961 valid_acc=0.8290 elapsed=73.8s
+Epoch [30/40] train_loss=0.5191 train_acc=0.8198 valid_loss=0.5012 valid_acc=0.8285 elapsed=75.8s
+Epoch [31/40] train_loss=0.5115 train_acc=0.8238 valid_loss=0.4677 valid_acc=0.8403 elapsed=77.8s
+Epoch [32/40] train_loss=0.5064 train_acc=0.8259 valid_loss=0.4580 valid_acc=0.8414 elapsed=79.8s
+Epoch [33/40] train_loss=0.5019 train_acc=0.8253 valid_loss=0.4931 valid_acc=0.8342 elapsed=81.8s
+Epoch [34/40] train_loss=0.4970 train_acc=0.8298 valid_loss=0.5204 valid_acc=0.8290 elapsed=83.9s
+Epoch [35/40] train_loss=0.4894 train_acc=0.8285 valid_loss=0.4301 valid_acc=0.8496 elapsed=85.9s
+Epoch [36/40] train_loss=0.4842 train_acc=0.8331 valid_loss=0.4823 valid_acc=0.8388 elapsed=87.9s
+Epoch [37/40] train_loss=0.4772 train_acc=0.8347 valid_loss=0.4457 valid_acc=0.8471 elapsed=89.9s
+Epoch [38/40] train_loss=0.4769 train_acc=0.8341 valid_loss=0.4587 valid_acc=0.8472 elapsed=91.9s
+Epoch [39/40] train_loss=0.4674 train_acc=0.8370 valid_loss=0.4221 valid_acc=0.8579 elapsed=93.9s
+Epoch [40/40] train_loss=0.4619 train_acc=0.8397 valid_loss=0.4563 valid_acc=0.8490 elapsed=95.9s
+RESULT tag=rung2_plus_aug test_acc=85.43% best_valid_acc=85.79% epochs_ran=40/40 elapsed=95.9s per_epoch=2.40s
+### rung3: + architecture (ResNet18-CIFAR), same simple SGD protocol ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung3_plus_resnet18 === args={'tag': 'rung3_plus_resnet18', 'model': 'resnet18', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.03, 'momentum': 0.7, 'weight_decay': 0.0, 'label_smoothing': 0.0, 'schedule': 'none', 'warmup_epochs': 0, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=resnet18 n_params=11173962
+Epoch [1/40] train_loss=1.5935 train_acc=0.4177 valid_loss=1.4548 valid_acc=0.5112 elapsed=30.9s
+Epoch [2/40] train_loss=1.0459 train_acc=0.6268 valid_loss=1.1097 valid_acc=0.6326 elapsed=46.6s
+Epoch [3/40] train_loss=0.8084 train_acc=0.7149 valid_loss=1.1600 valid_acc=0.6375 elapsed=62.3s
+Epoch [4/40] train_loss=0.6647 train_acc=0.7655 valid_loss=0.8749 valid_acc=0.7254 elapsed=78.0s
+Epoch [5/40] train_loss=0.5819 train_acc=0.7956 valid_loss=0.7258 valid_acc=0.7696 elapsed=93.7s
+Epoch [6/40] train_loss=0.5215 train_acc=0.8185 valid_loss=0.6076 valid_acc=0.8054 elapsed=109.4s
+Epoch [7/40] train_loss=0.4639 train_acc=0.8392 valid_loss=0.5711 valid_acc=0.8155 elapsed=125.1s
+Epoch [8/40] train_loss=0.4205 train_acc=0.8528 valid_loss=0.5418 valid_acc=0.8206 elapsed=140.9s
+Epoch [9/40] train_loss=0.3863 train_acc=0.8643 valid_loss=0.4997 valid_acc=0.8342 elapsed=156.6s
+Epoch [10/40] train_loss=0.3565 train_acc=0.8760 valid_loss=0.5379 valid_acc=0.8244 elapsed=172.3s
+Epoch [11/40] train_loss=0.3339 train_acc=0.8837 valid_loss=0.5218 valid_acc=0.8342 elapsed=188.0s
+Epoch [12/40] train_loss=0.3106 train_acc=0.8930 valid_loss=0.5143 valid_acc=0.8402 elapsed=203.8s
+Epoch [13/40] train_loss=0.2923 train_acc=0.8983 valid_loss=0.4364 valid_acc=0.8565 elapsed=219.5s
+Epoch [14/40] train_loss=0.2673 train_acc=0.9062 valid_loss=0.4686 valid_acc=0.8512 elapsed=235.2s
+Epoch [15/40] train_loss=0.2538 train_acc=0.9110 valid_loss=0.5720 valid_acc=0.8250 elapsed=251.0s
+Epoch [16/40] train_loss=0.2332 train_acc=0.9188 valid_loss=0.4455 valid_acc=0.8613 elapsed=266.7s
+Epoch [17/40] train_loss=0.2255 train_acc=0.9212 valid_loss=0.4287 valid_acc=0.8650 elapsed=282.4s
+Epoch [18/40] train_loss=0.2083 train_acc=0.9260 valid_loss=0.5142 valid_acc=0.8497 elapsed=298.2s
+Epoch [19/40] train_loss=0.1945 train_acc=0.9313 valid_loss=0.4771 valid_acc=0.8600 elapsed=313.9s
+Epoch [20/40] train_loss=0.1854 train_acc=0.9346 valid_loss=0.4013 valid_acc=0.8823 elapsed=329.6s
+Epoch [21/40] train_loss=0.1720 train_acc=0.9383 valid_loss=0.4698 valid_acc=0.8648 elapsed=345.3s
+Epoch [22/40] train_loss=0.1631 train_acc=0.9431 valid_loss=0.4694 valid_acc=0.8737 elapsed=361.0s
+Epoch [23/40] train_loss=0.1514 train_acc=0.9466 valid_loss=0.4378 valid_acc=0.8785 elapsed=376.8s
+Epoch [24/40] train_loss=0.1456 train_acc=0.9484 valid_loss=0.5306 valid_acc=0.8636 elapsed=392.5s
+Epoch [25/40] train_loss=0.1361 train_acc=0.9525 valid_loss=0.3805 valid_acc=0.8862 elapsed=408.3s
+Epoch [26/40] train_loss=0.1295 train_acc=0.9546 valid_loss=0.3924 valid_acc=0.8874 elapsed=424.0s
+Epoch [27/40] train_loss=0.1217 train_acc=0.9573 valid_loss=0.4582 valid_acc=0.8770 elapsed=439.7s
+Epoch [28/40] train_loss=0.1145 train_acc=0.9592 valid_loss=0.4051 valid_acc=0.8858 elapsed=455.5s
+Epoch [29/40] train_loss=0.1130 train_acc=0.9603 valid_loss=0.4953 valid_acc=0.8701 elapsed=471.2s
+Epoch [30/40] train_loss=0.1007 train_acc=0.9648 valid_loss=0.3993 valid_acc=0.8897 elapsed=486.9s
+Epoch [31/40] train_loss=0.0978 train_acc=0.9667 valid_loss=0.4553 valid_acc=0.8811 elapsed=502.7s
+Epoch [32/40] train_loss=0.0890 train_acc=0.9683 valid_loss=0.4407 valid_acc=0.8913 elapsed=518.4s
+Epoch [33/40] train_loss=0.0900 train_acc=0.9679 valid_loss=0.6209 valid_acc=0.8598 elapsed=534.1s
+Epoch [34/40] train_loss=0.0836 train_acc=0.9707 valid_loss=0.4592 valid_acc=0.8852 elapsed=549.9s
+Epoch [35/40] train_loss=0.0817 train_acc=0.9722 valid_loss=0.4580 valid_acc=0.8896 elapsed=565.6s
+Epoch [36/40] train_loss=0.0735 train_acc=0.9738 valid_loss=0.5329 valid_acc=0.8734 elapsed=581.3s
+Epoch [37/40] train_loss=0.0718 train_acc=0.9744 valid_loss=0.5654 valid_acc=0.8741 elapsed=597.1s
+Epoch [38/40] train_loss=0.0645 train_acc=0.9770 valid_loss=0.4514 valid_acc=0.8917 elapsed=612.8s
+Epoch [39/40] train_loss=0.0686 train_acc=0.9758 valid_loss=0.4721 valid_acc=0.8876 elapsed=628.5s
+Epoch [40/40] train_loss=0.0643 train_acc=0.9775 valid_loss=0.4224 valid_acc=0.9019 elapsed=644.3s
+RESULT tag=rung3_plus_resnet18 test_acc=89.87% best_valid_acc=90.19% epochs_ran=40/40 elapsed=644.3s per_epoch=16.11s
+### rung4: + cosine LR schedule + warmup + momentum/wd tune ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung4_plus_schedule === args={'tag': 'rung4_plus_schedule', 'model': 'resnet18', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'label_smoothing': 0.0, 'schedule': 'cosine', 'warmup_epochs': 3, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=resnet18 n_params=11173962
+Epoch [1/40] train_loss=1.6053 train_acc=0.4092 valid_loss=2.7793 valid_acc=0.3721 elapsed=31.2s
+Epoch [2/40] train_loss=1.0608 train_acc=0.6223 valid_loss=1.7625 valid_acc=0.5553 elapsed=46.9s
+Epoch [3/40] train_loss=0.8148 train_acc=0.7149 valid_loss=0.9929 valid_acc=0.6871 elapsed=62.7s
+Epoch [4/40] train_loss=0.6537 train_acc=0.7744 valid_loss=0.8237 valid_acc=0.7425 elapsed=78.5s
+Epoch [5/40] train_loss=0.5566 train_acc=0.8097 valid_loss=0.6963 valid_acc=0.7647 elapsed=94.3s
+Epoch [6/40] train_loss=0.4950 train_acc=0.8283 valid_loss=0.7654 valid_acc=0.7719 elapsed=110.1s
+Epoch [7/40] train_loss=0.4441 train_acc=0.8487 valid_loss=0.5916 valid_acc=0.8130 elapsed=125.9s
+Epoch [8/40] train_loss=0.4056 train_acc=0.8602 valid_loss=0.4997 valid_acc=0.8353 elapsed=141.7s
+Epoch [9/40] train_loss=0.3781 train_acc=0.8702 valid_loss=0.4525 valid_acc=0.8421 elapsed=157.5s
+Epoch [10/40] train_loss=0.3487 train_acc=0.8792 valid_loss=0.4499 valid_acc=0.8477 elapsed=173.3s
+Epoch [11/40] train_loss=0.3316 train_acc=0.8859 valid_loss=0.5063 valid_acc=0.8371 elapsed=189.2s
+Epoch [12/40] train_loss=0.3078 train_acc=0.8932 valid_loss=0.4508 valid_acc=0.8516 elapsed=205.0s
+Epoch [13/40] train_loss=0.2876 train_acc=0.9007 valid_loss=0.4288 valid_acc=0.8575 elapsed=220.8s
+Epoch [14/40] train_loss=0.2655 train_acc=0.9087 valid_loss=0.5213 valid_acc=0.8375 elapsed=236.6s
+Epoch [15/40] train_loss=0.2564 train_acc=0.9115 valid_loss=0.4439 valid_acc=0.8572 elapsed=252.4s
+Epoch [16/40] train_loss=0.2387 train_acc=0.9190 valid_loss=0.3795 valid_acc=0.8734 elapsed=268.2s
+Epoch [17/40] train_loss=0.2222 train_acc=0.9228 valid_loss=0.4885 valid_acc=0.8585 elapsed=284.0s
+Epoch [18/40] train_loss=0.2083 train_acc=0.9285 valid_loss=0.3969 valid_acc=0.8752 elapsed=299.8s
+Epoch [19/40] train_loss=0.1951 train_acc=0.9325 valid_loss=0.3967 valid_acc=0.8704 elapsed=315.6s
+Epoch [20/40] train_loss=0.1827 train_acc=0.9365 valid_loss=0.4143 valid_acc=0.8705 elapsed=331.4s
+Epoch [21/40] train_loss=0.1602 train_acc=0.9450 valid_loss=0.3533 valid_acc=0.8874 elapsed=347.2s
+Epoch [22/40] train_loss=0.1516 train_acc=0.9483 valid_loss=0.3613 valid_acc=0.8928 elapsed=363.0s
+Epoch [23/40] train_loss=0.1322 train_acc=0.9546 valid_loss=0.3693 valid_acc=0.8895 elapsed=378.8s
+Epoch [24/40] train_loss=0.1221 train_acc=0.9577 valid_loss=0.3301 valid_acc=0.9007 elapsed=394.6s
+Epoch [25/40] train_loss=0.1108 train_acc=0.9613 valid_loss=0.3294 valid_acc=0.9009 elapsed=410.4s
+Epoch [26/40] train_loss=0.0888 train_acc=0.9694 valid_loss=0.3035 valid_acc=0.9089 elapsed=426.2s
+Epoch [27/40] train_loss=0.0747 train_acc=0.9745 valid_loss=0.3138 valid_acc=0.9080 elapsed=442.0s
+Epoch [28/40] train_loss=0.0620 train_acc=0.9794 valid_loss=0.2941 valid_acc=0.9186 elapsed=457.8s
+Epoch [29/40] train_loss=0.0517 train_acc=0.9831 valid_loss=0.2938 valid_acc=0.9209 elapsed=473.6s
+Epoch [30/40] train_loss=0.0377 train_acc=0.9883 valid_loss=0.2829 valid_acc=0.9245 elapsed=489.4s
+Epoch [31/40] train_loss=0.0279 train_acc=0.9920 valid_loss=0.2845 valid_acc=0.9257 elapsed=505.2s
+Epoch [32/40] train_loss=0.0203 train_acc=0.9941 valid_loss=0.2748 valid_acc=0.9287 elapsed=521.0s
+Epoch [33/40] train_loss=0.0175 train_acc=0.9950 valid_loss=0.2654 valid_acc=0.9316 elapsed=536.8s
+Epoch [34/40] train_loss=0.0118 train_acc=0.9974 valid_loss=0.2664 valid_acc=0.9338 elapsed=552.6s
+Epoch [35/40] train_loss=0.0105 train_acc=0.9980 valid_loss=0.2645 valid_acc=0.9344 elapsed=568.4s
+Epoch [36/40] train_loss=0.0089 train_acc=0.9980 valid_loss=0.2660 valid_acc=0.9357 elapsed=584.2s
+Epoch [37/40] train_loss=0.0076 train_acc=0.9986 valid_loss=0.2642 valid_acc=0.9342 elapsed=599.9s
+Epoch [38/40] train_loss=0.0076 train_acc=0.9985 valid_loss=0.2633 valid_acc=0.9356 elapsed=615.7s
+Epoch [39/40] train_loss=0.0068 train_acc=0.9988 valid_loss=0.2644 valid_acc=0.9358 elapsed=631.5s
+Epoch [40/40] train_loss=0.0071 train_acc=0.9987 valid_loss=0.2655 valid_acc=0.9356 elapsed=647.3s
+RESULT tag=rung4_plus_schedule test_acc=92.86% best_valid_acc=93.58% epochs_ran=40/40 elapsed=647.3s per_epoch=16.18s
+### rung5: + label smoothing ###
+C:\Users\user\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\torch\cuda\__init__.py:287: UserWarning: 
+NVIDIA GeForce RTX 5070 Ti with CUDA capability sm_120 is not compatible with the current PyTorch installation.
+The current PyTorch install supports CUDA capabilities sm_37 sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90 compute_37.
+If you want to use the NVIDIA GeForce RTX 5070 Ti GPU with PyTorch, please check the instructions at https://pytorch.org/get-started/locally/
+
+  warnings.warn(
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:273: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
+C:\Users\user\AppData\Local\Temp\claude\C--Users-user-Desktop-NYCU-----------\78ce1339-e92f-498f-917a-c740c229eb60\scratchpad\hw2-p1-improve\common.py:287: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=use_amp):
+=== rung5_plus_labelsmooth === args={'tag': 'rung5_plus_labelsmooth', 'model': 'resnet18', 'width': 64, 'model_dropout': 0.0, 'augment': 1, 'normalize': 1, 'random_erasing': 0, 'epochs': 40, 'batch_size': 256, 'lr': 0.1, 'momentum': 0.9, 'weight_decay': 0.0005, 'label_smoothing': 0.1, 'schedule': 'cosine', 'warmup_epochs': 3, 'optimizer': 'sgd', 'early_stop': 0, 'num_workers': 4, 'seed': 5201314, 'split_seed': 5201314, 'use_amp': 1, 'time_budget_sec': 0, 'save_ckpt': 0}
+model=resnet18 n_params=11173962
+Epoch [1/40] train_loss=1.7661 train_acc=0.4096 valid_loss=1.9349 valid_acc=0.4683 elapsed=31.4s
+Epoch [2/40] train_loss=1.3256 train_acc=0.6328 valid_loss=1.9609 valid_acc=0.4810 elapsed=47.1s
+Epoch [3/40] train_loss=1.1247 train_acc=0.7295 valid_loss=1.2893 valid_acc=0.6792 elapsed=62.9s
+Epoch [4/40] train_loss=1.0027 train_acc=0.7838 valid_loss=1.0313 valid_acc=0.7780 elapsed=78.7s
+Epoch [5/40] train_loss=0.9288 train_acc=0.8195 valid_loss=1.0658 valid_acc=0.7633 elapsed=94.5s
+Epoch [6/40] train_loss=0.8804 train_acc=0.8356 valid_loss=1.0573 valid_acc=0.7720 elapsed=110.3s
+Epoch [7/40] train_loss=0.8417 train_acc=0.8533 valid_loss=0.9128 valid_acc=0.8268 elapsed=126.1s
+Epoch [8/40] train_loss=0.8128 train_acc=0.8652 valid_loss=0.9328 valid_acc=0.8110 elapsed=141.9s
+Epoch [9/40] train_loss=0.7932 train_acc=0.8739 valid_loss=0.8703 valid_acc=0.8405 elapsed=157.7s
+Epoch [10/40] train_loss=0.7707 train_acc=0.8844 valid_loss=0.9148 valid_acc=0.8189 elapsed=173.5s
+Epoch [11/40] train_loss=0.7589 train_acc=0.8905 valid_loss=0.9973 valid_acc=0.7866 elapsed=189.2s
+Epoch [12/40] train_loss=0.7394 train_acc=0.8975 valid_loss=0.8716 valid_acc=0.8459 elapsed=205.0s
+Epoch [13/40] train_loss=0.7270 train_acc=0.9029 valid_loss=0.8302 valid_acc=0.8593 elapsed=220.8s
+Epoch [14/40] train_loss=0.7090 train_acc=0.9112 valid_loss=0.8200 valid_acc=0.8590 elapsed=236.6s
+Epoch [15/40] train_loss=0.7000 train_acc=0.9146 valid_loss=0.9218 valid_acc=0.8270 elapsed=252.5s
+Epoch [16/40] train_loss=0.6890 train_acc=0.9192 valid_loss=0.8210 valid_acc=0.8623 elapsed=268.2s
+Epoch [17/40] train_loss=0.6749 train_acc=0.9265 valid_loss=0.8259 valid_acc=0.8649 elapsed=284.1s
+Epoch [18/40] train_loss=0.6633 train_acc=0.9307 valid_loss=0.7902 valid_acc=0.8756 elapsed=299.9s
+Epoch [19/40] train_loss=0.6526 train_acc=0.9347 valid_loss=0.7663 valid_acc=0.8872 elapsed=315.7s
+Epoch [20/40] train_loss=0.6398 train_acc=0.9416 valid_loss=0.7487 valid_acc=0.8917 elapsed=331.5s
+Epoch [21/40] train_loss=0.6289 train_acc=0.9457 valid_loss=0.7917 valid_acc=0.8760 elapsed=347.4s
+Epoch [22/40] train_loss=0.6190 train_acc=0.9500 valid_loss=0.7451 valid_acc=0.8980 elapsed=363.3s
+Epoch [23/40] train_loss=0.6060 train_acc=0.9551 valid_loss=0.7568 valid_acc=0.8886 elapsed=379.2s
+Epoch [24/40] train_loss=0.5951 train_acc=0.9607 valid_loss=0.7328 valid_acc=0.9006 elapsed=395.1s
+Epoch [25/40] train_loss=0.5834 train_acc=0.9665 valid_loss=0.7374 valid_acc=0.9005 elapsed=411.0s
+Epoch [26/40] train_loss=0.5730 train_acc=0.9701 valid_loss=0.7123 valid_acc=0.9112 elapsed=426.7s
+Epoch [27/40] train_loss=0.5622 train_acc=0.9749 valid_loss=0.7250 valid_acc=0.9082 elapsed=442.5s
+Epoch [28/40] train_loss=0.5505 train_acc=0.9805 valid_loss=0.7030 valid_acc=0.9209 elapsed=458.2s
+Epoch [29/40] train_loss=0.5406 train_acc=0.9841 valid_loss=0.7128 valid_acc=0.9159 elapsed=474.0s
+Epoch [30/40] train_loss=0.5326 train_acc=0.9887 valid_loss=0.7031 valid_acc=0.9216 elapsed=489.7s
+Epoch [31/40] train_loss=0.5254 train_acc=0.9916 valid_loss=0.6918 valid_acc=0.9287 elapsed=505.5s
+Epoch [32/40] train_loss=0.5195 train_acc=0.9939 valid_loss=0.6786 valid_acc=0.9313 elapsed=521.2s
+Epoch [33/40] train_loss=0.5163 train_acc=0.9950 valid_loss=0.6749 valid_acc=0.9346 elapsed=537.0s
+Epoch [34/40] train_loss=0.5119 train_acc=0.9969 valid_loss=0.6716 valid_acc=0.9341 elapsed=552.8s
+Epoch [35/40] train_loss=0.5106 train_acc=0.9972 valid_loss=0.6732 valid_acc=0.9341 elapsed=568.5s
+Epoch [36/40] train_loss=0.5087 train_acc=0.9980 valid_loss=0.6700 valid_acc=0.9369 elapsed=584.3s
+Epoch [37/40] train_loss=0.5080 train_acc=0.9986 valid_loss=0.6684 valid_acc=0.9375 elapsed=600.0s
+Epoch [38/40] train_loss=0.5074 train_acc=0.9987 valid_loss=0.6686 valid_acc=0.9365 elapsed=615.8s
+Epoch [39/40] train_loss=0.5073 train_acc=0.9986 valid_loss=0.6693 valid_acc=0.9372 elapsed=631.5s
+Epoch [40/40] train_loss=0.5073 train_acc=0.9988 valid_loss=0.6690 valid_acc=0.9368 elapsed=647.3s
+RESULT tag=rung5_plus_labelsmooth test_acc=93.01% best_valid_acc=93.75% epochs_ran=40/40 elapsed=647.3s per_epoch=16.18s
+### ALL LADDER RUNS DONE ###
