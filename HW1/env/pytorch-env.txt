@@ -1,0 +1,5 @@
+python 3.11.15 | packaged by Anaconda, Inc. | (main, Mar 11 2026, 17:12:15) [MSC v.1942 64 bit (AMD64)]
+torch 2.12.0.dev20260408+cu128
+torchvision 0.27.0.dev20260407+cu128
+cuda available: True
+device: NVIDIA GeForce RTX 5070 Ti

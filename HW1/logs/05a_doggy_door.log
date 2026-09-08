@@ -1,0 +1,93 @@
+=== 05a_doggy_door.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：20/21
+
+--- cell 5 (exec 1) | import torch
+[result] True
+
+--- cell 12 (exec 3) | model.to(device)
+[result] VGG(
+  (features): Sequential(
+    (0): Conv2d(3, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (1): ReLU(inplace=True)
+    (2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (3): ReLU(inplace=True)
+    (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (5): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (6): ReLU(inplace=True)
+    (7): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (8): ReLU(inplace=True)
+    (9): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    (10): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+    (11): ReLU(inplace=True)
+    (12): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+   …(截斷)
+
+--- cell 15 (exec 4) | pre_trans = weights.transforms()
+[result] ImageClassification(
+    crop_size=[224]
+    resize_size=[256]
+    mean=[0.485, 0.456, 0.406]
+    std=[0.229, 0.224, 0.225]
+    interpolation=InterpolationMode.BILINEAR
+)
+
+--- cell 21 (exec 6) | show_image("data/doggy_door_images/happy_dog.jpg")
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 26 (exec 8) | processed_image = load_and_process_image("data/doggy_door_images/happy_dog.jpg")
+Original image shape:  (1200, 1800, 3)
+Processed image shape:  torch.Size([1, 3, 224, 224])
+
+--- cell 28 (exec 9) | import torchvision.transforms.functional as F
+[result] <matplotlib.image.AxesImage at 0x1f66420d950>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 34 (exec 11) | vgg_classes["0"]
+[result] ['n01440764', 'tench']
+
+--- cell 38 (exec 13) | readable_prediction("data/doggy_door_images/happy_dog.jpg")
+Original image shape:  (1200, 1800, 3)
+Top results: Staffordshire_bullterrier, American_Staffordshire_terrier, French_bulldog
+[result] torch.return_types.topk(
+values=tensor([15.2557, 13.4128, 12.8882], device='cuda:0', grad_fn=<TopkBackward0>),
+indices=tensor([179, 180, 245], device='cuda:0'))
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 39 (exec 14) | readable_prediction("data/doggy_door_images/brown_bear.jpg")
+Original image shape:  (2592, 3456, 3)
+Top results: brown_bear, American_black_bear, sloth_bear
+[result] torch.return_types.topk(
+values=tensor([40.5037, 33.6352, 30.0292], device='cuda:0', grad_fn=<TopkBackward0>),
+indices=tensor([294, 295, 297], device='cuda:0'))
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 40 (exec 15) | readable_prediction("data/doggy_door_images/sleepy_cat.jpg")
+Original image shape:  (1200, 1800, 3)
+Top results: tiger_cat, tabby, Persian_cat
+[result] torch.return_types.topk(
+values=tensor([16.7282, 14.2593, 10.8124], device='cuda:0', grad_fn=<TopkBackward0>),
+indices=tensor([282, 281, 283], device='cuda:0'))
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 49 (exec 18) | doggy_door("data/doggy_door_images/brown_bear.jpg")
+Original image shape:  (2592, 3456, 3)
+Predicted index: 294
+You're not a dog! Stay outside!
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 50 (exec 19) | doggy_door("data/doggy_door_images/happy_dog.jpg")
+Original image shape:  (1200, 1800, 3)
+Predicted index: 179
+Doggy come on in!
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 51 (exec 20) | doggy_door("data/doggy_door_images/sleepy_cat.jpg")
+Original image shape:  (1200, 1800, 3)
+Predicted index: 282
+Kitty stay inside!
+[圖片輸出：matplotlib 圖，見 notebook]

@@ -1,0 +1,54 @@
+Fri Jul 24 14:19:57 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 591.86                 Driver Version: 591.86         CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070 Ti   WDDM  |   00000000:01:00.0  On |                  N/A |
+|  0%   50C    P1             40W /  300W |    1909MiB /  16303MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            1348    C+G   C:\Windows\System32\dwm.exe           N/A      |
+|    0   N/A  N/A            2412    C+G   ...\cef.win64\steamwebhelper.exe      N/A      |
+|    0   N/A  N/A            3568    C+G   ...indows\System32\ShellHost.exe      N/A      |
+|    0   N/A  N/A            5992    C+G   ...ocal\Programs\Plane\Plane.exe      N/A      |
+|    0   N/A  N/A            6032    C+G   ...neCall\1.0.0.903\LineCall.exe      N/A      |
+|    0   N/A  N/A            7384    C+G   ....0.4078.65\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A            7476    C+G   ....0.4078.65\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A            7608    C+G   ..._pzs8sxrjxfjjc\app\claude.exe      N/A      |
+|    0   N/A  N/A            9160    C+G   ...yb3d8bbwe\WindowsTerminal.exe      N/A      |
+|    0   N/A  N/A            9484    C+G   ...__8she8kybcnzg4\app\Slack.exe      N/A      |
+|    0   N/A  N/A           11192    C+G   ...Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A           11588    C+G   ...x64__dt26b99r8h8gj\RtkUWP.exe      N/A      |
+|    0   N/A  N/A           12232    C+G   C:\Windows\explorer.exe               N/A      |
+|    0   N/A  N/A           12396    C+G   ...les (x86)\AnyDesk\AnyDesk.exe      N/A      |
+|    0   N/A  N/A           12640    C+G   ...2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A           12840    C+G   ...xyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A           15648    C+G   ..._cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A           15656    C+G   ...y\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A           16816    C+G   ...mba6cd70vzyy\ArmouryCrate.exe      N/A      |
+|    0   N/A  N/A           17192    C+G   ....0.4078.65\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A           21140    C+G   ...5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A           23732    C+G   ...cord\app-1.0.9247\Discord.exe      N/A      |
+|    0   N/A  N/A           27036    C+G   ...cal\LINE\bin\current\LINE.exe      N/A      |
+|    0   N/A  N/A           27440    C+G   ...4__8wekyb3d8bbwe\ms-teams.exe      N/A      |
+|    0   N/A  N/A           28116    C+G   ...al\Programs\Notion\Notion.exe      N/A      |
+|    0   N/A  N/A           29420    C+G   ...onsoftware\RadeonSoftware.exe      N/A      |
+|    0   N/A  N/A           29844    C+G   ...__8she8kybcnzg4\app\Slack.exe      N/A      |
+|    0   N/A  N/A           31068    C+G   ...4__8wekyb3d8bbwe\ms-teams.exe      N/A      |
+|    0   N/A  N/A           32652    C+G   ...em32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A           34968    C+G   ...r\frontend\Docker Desktop.exe      N/A      |
+|    0   N/A  N/A           35228    C+G   ...t\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A           35888    C+G   ..._pzs8sxrjxfjjc\app\claude.exe      N/A      |
+|    0   N/A  N/A           37060    C+G   ...iles\Riot Vanguard\vgtray.exe      N/A      |
+|    0   N/A  N/A           40016    C+G   ...8bbwe\PhoneExperienceHost.exe      N/A      |
+|    0   N/A  N/A           43368      C   ...conda3\envs\vm-gpu\python.exe      N/A      |
++-----------------------------------------------------------------------------------------+

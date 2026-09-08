@@ -1,0 +1,199 @@
+{
+  "timestamp": "20260807_140912",
+  "args": {
+    "data_dir": "C:\\Users\\user\\Desktop\\NYCU\\視覺大數據的深度學習\\課程作業\\NVIDIA DLI 深度學習基礎理論與實踐-20260723\\DeepLearning\\data\\fruits",
+    "output_dir": "C:/Users/user/Desktop/NYCU/視覺大數據的深度學習/課程作業/nvidia-dli-aericheng/scripts/output",
+    "epochs": 15,
+    "finetune_epochs": 4,
+    "batch_size": 32,
+    "lr": 0.001,
+    "finetune_lr": 1e-06,
+    "device": "auto",
+    "seed": 42,
+    "pass_threshold": 0.92,
+    "model_name": "fruits_vgg16"
+  },
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 5070 Ti",
+  "torch_version": "2.11.0+cu128",
+  "train_n": 1182,
+  "valid_n": 329,
+  "final_valid_loss": 0.7317969358846312,
+  "final_valid_accuracy": 0.9817629179331308,
+  "pass_threshold": 0.92,
+  "passed": true,
+  "history": [
+    {
+      "phase": "frozen",
+      "epoch": 0,
+      "train_loss": 14.501919177360833,
+      "train_acc": 0.8587140439932315,
+      "valid_loss": 1.2705256618792191,
+      "valid_acc": 0.9483282674772037,
+      "seconds": 2.106482744216919
+    },
+    {
+      "phase": "frozen",
+      "epoch": 1,
+      "train_loss": 4.080024493858218,
+      "train_acc": 0.9627749576988154,
+      "valid_loss": 0.9293237794809102,
+      "valid_acc": 0.9574468085106383,
+      "seconds": 1.9278974533081055
+    },
+    {
+      "phase": "frozen",
+      "epoch": 2,
+      "train_loss": 3.5208573914133012,
+      "train_acc": 0.9670050761421319,
+      "valid_loss": 1.1077127974131145,
+      "valid_acc": 0.966565349544073,
+      "seconds": 1.8407368659973145
+    },
+    {
+      "phase": "frozen",
+      "epoch": 3,
+      "train_loss": 2.548135616350919,
+      "train_acc": 0.9746192893401012,
+      "valid_loss": 1.9329915029675249,
+      "valid_acc": 0.9483282674772037,
+      "seconds": 1.8279109001159668
+    },
+    {
+      "phase": "frozen",
+      "epoch": 4,
+      "train_loss": 3.6676794355735183,
+      "train_acc": 0.9695431472081216,
+      "valid_loss": 1.0547094557077799,
+      "valid_acc": 0.9544072948328267,
+      "seconds": 1.8357305526733398
+    },
+    {
+      "phase": "frozen",
+      "epoch": 5,
+      "train_loss": 2.2633169484324753,
+      "train_acc": 0.978849407783418,
+      "valid_loss": 1.1086472836515213,
+      "valid_acc": 0.9726443768996961,
+      "seconds": 1.8532652854919434
+    },
+    {
+      "phase": "frozen",
+      "epoch": 6,
+      "train_loss": 1.8474127459339797,
+      "train_acc": 0.9830795262267344,
+      "valid_loss": 1.3493820834019061,
+      "valid_acc": 0.9574468085106382,
+      "seconds": 1.8485543727874756
+    },
+    {
+      "phase": "frozen",
+      "epoch": 7,
+      "train_loss": 1.8865593460504897,
+      "train_acc": 0.9771573604060912,
+      "valid_loss": 1.09095169401553,
+      "valid_acc": 0.9604863221884499,
+      "seconds": 1.8419139385223389
+    },
+    {
+      "phase": "frozen",
+      "epoch": 8,
+      "train_loss": 1.063035619299626,
+      "train_acc": 0.9898477157360407,
+      "valid_loss": 0.9772586442086322,
+      "valid_acc": 0.9756838905775076,
+      "seconds": 1.8405797481536865
+    },
+    {
+      "phase": "frozen",
+      "epoch": 9,
+      "train_loss": 1.5993907956290059,
+      "train_acc": 0.9822335025380708,
+      "valid_loss": 1.2977304249216104,
+      "valid_acc": 0.966565349544073,
+      "seconds": 1.8456413745880127
+    },
+    {
+      "phase": "frozen",
+      "epoch": 10,
+      "train_loss": 1.3177480303565972,
+      "train_acc": 0.987309644670051,
+      "valid_loss": 1.0205119538467784,
+      "valid_acc": 0.9696048632218845,
+      "seconds": 2.0013699531555176
+    },
+    {
+      "phase": "frozen",
+      "epoch": 11,
+      "train_loss": 1.4589716433547437,
+      "train_acc": 0.9881556683587138,
+      "valid_loss": 1.0414768468363036,
+      "valid_acc": 0.9726443768996961,
+      "seconds": 1.8388879299163818
+    },
+    {
+      "phase": "frozen",
+      "epoch": 12,
+      "train_loss": 0.9158715350786224,
+      "train_acc": 0.9915397631133673,
+      "valid_loss": 1.2350535542395846,
+      "valid_acc": 0.9604863221884499,
+      "seconds": 1.8421368598937988
+    },
+    {
+      "phase": "frozen",
+      "epoch": 13,
+      "train_loss": 0.7812025815219386,
+      "train_acc": 0.9932318104906941,
+      "valid_loss": 1.3722474915339262,
+      "valid_acc": 0.966565349544073,
+      "seconds": 1.9233546257019043
+    },
+    {
+      "phase": "frozen",
+      "epoch": 14,
+      "train_loss": 1.2715363230963703,
+      "train_acc": 0.9864636209813877,
+      "valid_loss": 1.096659911396273,
+      "valid_acc": 0.966565349544073,
+      "seconds": 1.8480384349822998
+    },
+    {
+      "phase": "finetune",
+      "epoch": 0,
+      "train_loss": 0.6422263883578125,
+      "train_acc": 0.9940778341793572,
+      "valid_loss": 0.9331236196594546,
+      "valid_acc": 0.9756838905775076,
+      "seconds": 5.015812635421753
+    },
+    {
+      "phase": "finetune",
+      "epoch": 1,
+      "train_loss": 0.6102310436399421,
+      "train_acc": 0.993231810490694,
+      "valid_loss": 0.8360247469495334,
+      "valid_acc": 0.9787234042553192,
+      "seconds": 5.0167200565338135
+    },
+    {
+      "phase": "finetune",
+      "epoch": 2,
+      "train_loss": 0.5146940509075648,
+      "train_acc": 0.9906937394247041,
+      "valid_loss": 0.7928407273152516,
+      "valid_acc": 0.9817629179331308,
+      "seconds": 5.00637149810791
+    },
+    {
+      "phase": "finetune",
+      "epoch": 3,
+      "train_loss": 0.4468163524288684,
+      "train_acc": 0.9974619289340106,
+      "valid_loss": 0.7317969358846312,
+      "valid_acc": 0.9817629179331308,
+      "seconds": 5.055623292922974
+    }
+  ],
+  "model_path": "C:\\Users\\user\\Desktop\\NYCU\\視覺大數據的深度學習\\課程作業\\nvidia-dli-aericheng\\scripts\\output\\fruits_vgg16_20260807_140912.pth"
+}

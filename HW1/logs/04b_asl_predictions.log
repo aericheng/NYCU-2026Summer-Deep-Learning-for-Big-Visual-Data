@@ -1,0 +1,100 @@
+=== 04b_asl_predictions.ipynb 執行 log ===
+執行環境：NVIDIA GeForce RTX 5070 Ti (16GB) / Windows 11 / conda env vm-gpu
+torch 2.12.0.dev20260408+cu128, torchvision 0.27.0.dev20260407+cu128
+執行方式：jupyter nbconvert --execute（headless，本地 GPU）
+執行日期：2026-07-24
+
+code cells 執行數：22/23
+
+--- cell 4 (exec 1) | import pandas as pd
+[result] True
+
+--- cell 9 (exec 3) | model = torch.load('model.pth', map_location=device, weights_only=False)  # PyTorch 2.6+ 預
+[result] Sequential(
+  (0): MyConvBlock(
+    (model): Sequential(
+      (0): Conv2d(1, 25, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(25, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0, inplace=False)
+      (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (1): MyConvBlock(
+    (model): Sequential(
+      (0): Conv2d(25, 50, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1))
+      (1): BatchNorm2d(50, eps=1e-05, momentum=0.1, affine=True, bias=True, track_running_stats=True)
+      (2): ReLU()
+      (3): Dropout(p=0.2, inplace=False)
+      (4): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
+    )
+  )
+  (2): MyConvBlock(
+    (model):  …(截斷)
+
+--- cell 11 (exec 4) | next(model.parameters()).device
+[result] device(type='cuda', index=0)
+
+--- cell 17 (exec 6) | show_image('data/asl_images/b.png')
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 20 (exec 7) | image = tv_io.read_image('data/asl_images/b.png', tv_io.ImageReadMode.GRAY)
+[result] tensor([[[247, 223, 178,  ..., 223, 231, 238],
+         [245, 221, 178,  ..., 213, 223, 232],
+         [244, 220, 177,  ..., 204, 217, 228],
+         ...,
+         [247, 243, 238,  ..., 223, 231, 238],
+         [249, 246, 243,  ..., 232, 238, 243],
+         [250, 248, 246,  ..., 240, 243, 246]]], dtype=torch.uint8)
+
+--- cell 22 (exec 8) | image.shape
+[result] torch.Size([1, 184, 186])
+
+--- cell 26 (exec 10) | processed_image = preprocess_trans(image)
+[result] tensor([[[0.6960, 0.6279, 0.6348, 0.6493, 0.6584, 0.6599, 0.6638, 0.6630,
+          0.6652, 0.6677, 0.6711, 0.6696, 0.6661, 0.6677, 0.7103, 0.6559,
+          0.6369, 0.6507, 0.6464, 0.6379, 0.6293, 0.6216, 0.6139, 0.6074,
+          0.5984, 0.5895, 0.5836, 0.6977],
+         [0.7013, 0.6388, 0.6480, 0.6578, 0.6647, 0.6687, 0.6709, 0.6734,
+          0.6746, 0.6794, 0.6814, 0.6784, 0.6902, 0.6801, 0.7648, 0.6606,
+          0.5610, 0.6348, 0.6418, 0.6509, 0.6417, 0.6308, 0.6252, 0.6197,
+          0.6095, 0.6007, 0.5923, 0.6773],
+         [0.7061, 0.6479, 0.6588, 0.6668, 0.6743, 0.6811, 0.6845, 0.6848,
+          0.6872, 0.6898, 0.6913, 0.6909, 0.7671, 0.6833, 0.6945, 0.6803,
+          0.4720, 0.6061, 0.5686, 0.6548, 0.6566, 0.6471, 0.6380, 0.6273,
+          0.6198, 0.6124, 0.6078, 0.6837],
+      …(截斷)
+
+--- cell 28 (exec 11) | processed_image.shape
+[result] torch.Size([1, 28, 28])
+
+--- cell 30 (exec 12) | plot_image = F.to_pil_image(processed_image)
+[result] <matplotlib.image.AxesImage at 0x250502a6550>
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 34 (exec 13) | batched_image = processed_image.unsqueeze(0)
+[result] torch.Size([1, 1, 28, 28])
+
+--- cell 36 (exec 14) | batched_image_gpu = batched_image.to(device)
+[result] device(type='cuda', index=0)
+
+--- cell 38 (exec 15) | output = model(batched_image_gpu)
+[result] tensor([[-29.2340,  14.9857, -14.0345, -25.3573,  -9.7061, -13.4314, -12.6933,
+         -27.2508, -12.3139, -19.8258,  -9.8273, -14.3516, -16.6766, -28.9333,
+         -17.5616, -24.8958, -22.5388, -31.8508, -18.4281,   3.3209, -15.9690,
+          -5.6382, -11.6791, -33.0165]], device='cuda:0',
+       grad_fn=<AddmmBackward0>)
+
+--- cell 41 (exec 16) | prediction = output.argmax(dim=1).item()
+[result] 1
+
+--- cell 45 (exec 18) | alphabet[prediction]
+[result] 'b'
+
+--- cell 52 (exec 21) | predict_letter("data/asl_images/b.png")
+[result] 'b'
+[圖片輸出：matplotlib 圖，見 notebook]
+
+--- cell 54 (exec 22) | predict_letter("data/asl_images/a.png")
+[result] 'a'
+[圖片輸出：matplotlib 圖，見 notebook]
