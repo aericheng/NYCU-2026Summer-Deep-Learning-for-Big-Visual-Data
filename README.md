@@ -41,8 +41,8 @@ for each assignment has been preserved from its original individual
 repository. HW1's NVIDIA DLI course notebooks (the proprietary *Fundamentals
 of Deep Learning* teaching material) are not included in this public
 repository; HW1 retains only original work — the GPU-environment
-implementation, scripts, benchmark figures, logs, and written reports. HW1–
-HW4 each ship a full written-answer report (`實作報告.pdf` / `hw*_ans.pdf`)
+implementation, scripts, benchmark figures, logs, and written reports (in
+Markdown). HW2–HW4 each ship a full written-answer report (`hw*_ans.pdf`)
 alongside the assignment notebooks and, where applicable, standalone
 experiment scripts and results for instructor-invited accuracy-improvement
 follow-ups (HW2, HW3) — see each subfolder for details.
