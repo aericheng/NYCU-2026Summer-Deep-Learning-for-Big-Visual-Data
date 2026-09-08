@@ -1,7 +1,5 @@
 # EE443 Spring 2026 — Homework 2
 
-Student ID: [REDACTED]
-
 ## Deliverables
 - `ee443_hw2_p1.ipynb` — Problem 1: CNN on CIFAR-10 (baseline 58%, improved CNN — a from-scratch
   ResNet-18 — 94.03% test accuracy)

@@ -1,7 +1,5 @@
 # EE443 Spring 2026 — Homework 3
 
-Student ID: [REDACTED]
-
 ## Deliverables
 - `hw3_p1.ipynb` — Problem 1: U-Net semantic segmentation on Mini CelebA Mask
   (baseline AP 0.6763, improved 3-level U-Net + Dice loss AP 0.9344)

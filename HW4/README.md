@@ -1,7 +1,5 @@
 # EE443 Spring 2026 — Homework 4
 
-Student ID: [REDACTED]
-
 ## Deliverables
 - `hw4_diffusion_30percent.ipynb` — Problem 1: Diffusion models
   (Q1 toy 2D DDPM/DDIM; Q2 pixel-space UNet on CIFAR-10; Q3 latent DiT with
