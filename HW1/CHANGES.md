@@ -34,4 +34,4 @@ NVIDIA DLI 課程 notebook（含原始模板）因屬付費教材、未納入本
 | 微調 learning rate | 1e-4 | **1e-6** | 1e-4 實測破壞預訓練特徵（train acc 94.6%→84.7%）；比照 05b 的微調原則 |
 | 微調 epochs | 1 | 4 | 小學習率下溫和收斂 |
 
-**新增檔案**：`notebooks/run_assessment.py` — 原版評分腳本由 DLI 雲端平台提供、教材包未附；此為本機重現版（同 notebook 前處理、對 `data/fruits/valid` 全部 329 張計算準確率、對照 92% 門檻），詳見報告 8.2 誠實聲明。
+**新增檔案**：`run_assessment.py`（隨 DLI notebook 一併未收錄於本公開 repo） — 原版評分腳本由 DLI 雲端平台提供、教材包未附；此為本機重現版（同 notebook 前處理、對 `data/fruits/valid` 全部 329 張計算準確率、對照 92% 門檻），詳見報告 8.2 誠實聲明。

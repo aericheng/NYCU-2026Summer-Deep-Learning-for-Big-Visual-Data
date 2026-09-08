@@ -11,7 +11,7 @@
 | 講義列出的項目 | 本資料夾對應 |
 |-------------|-----------|
 | README.md | 本檔 |
-| train.ipynb（互動式開發版本） | `../notebooks/07_assessment.ipynb`（原始互動式版本，含完整執行輸出）＋`analyze_metrics.ipynb`（結果分析） |
+| train.ipynb（互動式開發版本） | 原始互動式 notebook（NVIDIA DLI 教材，未收錄於本公開 repo）＋`analyze_metrics.ipynb`（結果分析） |
 | train.py（終端機執行版本） | `../scripts/train.py` |
 | requirements.txt | `requirements.txt` |
 | logs/exp01.log | `outputs/exp01/exp01.log` |

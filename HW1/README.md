@@ -18,7 +18,7 @@
 
 | 內容 | 位置 |
 |------|------|
-| 報告（圖文版） | [實作報告.md](實作報告.md) ／ PDF 版：[實作報告.pdf](實作報告.pdf) |
+| 報告（圖文版） | [實作報告.md](實作報告.md) |
 | 程式（notebooks） | NVIDIA DLI 付費課程教材，未收錄於本公開 repo；相對模板的修改內容見 [CHANGES.md](CHANGES.md) |
 | **程式碼修改清單** | [CHANGES.md](CHANGES.md)（記錄相對 DLI 原始教材模板的修改內容） |
 | 環境設定 | `env/`（pip freeze、PyTorch/CUDA 驗證、nvidia-smi） |
